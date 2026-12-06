@@ -3,13 +3,20 @@
 # Opțiuni:
 #   -FaraImagini   nu mai generează imaginile micșorate (mai rapid, dacă n-ai adăugat poze noi)
 #   -FaraFisiere   nu mai leagă fișierele (PDF-uri, poze originale) în folderul site
+#   -GitHub        varianta de previzualizare pentru GitHub Pages (o folosește .github\workflows\pagini.yml):
+#                  documentele și pozele vechi se deschid de pe cnvais.ro, iar Google nu indexează copia
+#   -Baza /nume    adresele încep cu /nume (pentru GitHub Pages: /site-alecsandri)
+#   -Iesire folder alt folder decât „site” pentru rezultat
 
-param([switch]$FaraImagini, [switch]$FaraFisiere)
+param([switch]$FaraImagini, [switch]$FaraFisiere, [switch]$GitHub, [string]$Baza = '', [string]$Iesire = '')
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $CDIR = Join-Path $root 'continut'
 $OUT = Join-Path $root 'site'
+if ($Iesire) { $OUT = [IO.Path]::GetFullPath($Iesire) }
+$BAZA = $Baza.Trim().TrimEnd('/')
+if ($BAZA -and -not $BAZA.StartsWith('/')) { $BAZA = '/' + $BAZA }
 $TEMA = Join-Path $root 'tema'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $sw = [Diagnostics.Stopwatch]::StartNew()
@@ -115,6 +122,7 @@ $SIZES = @{ card = 800; mare = 1600 }
 $IMGJOBS = @{}
 function Img([string]$url, [string]$size) {
   if (-not $url) { return '' }
+  if ($GitHub -and (UrlPath $url).StartsWith('/sites/default/files/')) { return $url }   # pe GitHub: originalul de pe cnvais.ro
   $local = LocalFile $url
   if (-not $local) { return $url }
   $ext = [IO.Path]::GetExtension($local).ToLowerInvariant()
@@ -338,6 +346,7 @@ function Page-Html([string]$title, [string]$desc, [string]$path, [string]$main, 
   [void]$b.Append('<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">')
   [void]$b.Append('<title>' + (Esc $full) + '</title><meta name="description" content="' + (Esc $desc) + '"><link rel="canonical" href="' + (Esc ($SITEURL + $path)) + '">')
   [void]$b.Append('<meta property="og:type" content="' + $type + '"><meta property="og:title" content="' + (Esc $title) + '"><meta property="og:description" content="' + (Esc $desc) + '"><meta property="og:url" content="' + (Esc ($SITEURL + $path)) + '"><meta property="og:image" content="' + (Esc $abs) + '"><meta property="og:locale" content="ro_RO"><meta property="og:site_name" content="' + (Esc $SET.numeSite) + '">')
+  if ($GitHub) { [void]$b.Append('<meta name="robots" content="noindex">') }
   [void]$b.Append('<meta name="theme-color" content="#872825"><link rel="icon" href="/tema/img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/tema/img/favicon.png">')
   [void]$b.Append('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&amp;family=Barlow:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">')
   [void]$b.Append('<link rel="stylesheet" href="/tema/css/site.css?v=' + $CSSV + '"></head><body>')
@@ -348,8 +357,21 @@ function Page-Html([string]$title, [string]$desc, [string]$path, [string]$main, 
   return $b.ToString()
 }
 
+# adresele pentru GitHub Pages: fișierele vechi de pe cnvais.ro, restul cu prefixul $BAZA
+$RX_ROOTURL = New-Object regex '(\s(?:href|src|value|action|data-list-base|data-index)=")/(?!/)'
+$RX_OLDFILE = New-Object regex '(\s(?:href|src)=")/sites/default/files/'
+function Fix-Urls([string]$html) {
+  if ($GitHub) { $html = $RX_OLDFILE.Replace($html, '${1}' + $SITEURL + '/sites/default/files/') }
+  if ($BAZA) {
+    $html = $RX_ROOTURL.Replace($html, '${1}' + $BAZA + '/')
+    $html = $html.Replace('url=/', 'url=' + $BAZA + '/').Replace('location.replace("/', 'location.replace("' + $BAZA + '/')
+  }
+  return $html
+}
+
 $SITEMAP = New-Object System.Collections.Generic.List[object]
 function Write-Page([string]$path, [string]$html, [bool]$inSitemap = $true, $lastmod = $null) {
+  $html = Fix-Urls $html
   $rel = $path.Trim('/')
   $dir = $(if ($rel) { Join-Path $OUT ($rel.Replace('/', '\')) } else { $OUT })
   [void][IO.Directory]::CreateDirectory($dir)
@@ -389,7 +411,7 @@ function Process-Body($p) {
   foreach ($lm in $RX_FILEREF.Matches($b)) {
     $u = [Net.WebUtility]::HtmlDecode($lm.Groups[1].Value)
     if (LocalFile $u) { continue }
-    if ($u.StartsWith('/fisiere/')) { Warn ('{0}: fișierul {1} nu există în folderul „fisiere”' -f $p.file, $u) } else { $script:MISSOLD++ }
+    if ($u.StartsWith('/fisiere/')) { Warn ('{0}: fișierul {1} nu există în folderul „fisiere”' -f $p.file, $u) } elseif (-not $GitHub) { $script:MISSOLD++ }
   }
   $b = [regex]::Replace($b, '\sstyle="[^"]*"', '')
   $b = Replace-Matches $b $RX_TABLETAG {
@@ -881,6 +903,7 @@ $m = New-Object Text.StringBuilder
 [void]$m.Append('<div class="wrap"><p class="search-status" id="search-status" role="status"></p><div class="search-results" id="search-results" data-index="/cautare/index.json"></div></div>')
 Write-Page '/cautare' (Page-Html 'Căutare' 'Caută în paginile și articolele site-ului.' '/cautare' $m.ToString() '' '') $false
 $json = ConvertTo-Json -InputObject $INDEX.ToArray() -Depth 4 -Compress
+if ($BAZA) { $json = $json.Replace('"u":"/', '"u":"' + $BAZA + '/') }
 [IO.File]::WriteAllText((Join-Path $OUT 'cautare\index.json'), $json, $utf8)
 
 # pagina 404
@@ -888,8 +911,8 @@ $m = New-Object Text.StringBuilder
 [void]$m.Append('<section class="wrap art-head art-head--plain" style="padding-top:72px"><div class="art-head__text"><p class="eyebrow">Eroare 404</p><h1 class="art-head__title">Pagina nu a fost găsită</h1><p class="art-head__lead">Este posibil ca pagina să fi fost mutată sau ștearsă. Caută ce aveai nevoie sau întoarce-te la prima pagină.</p>')
 [void]$m.Append('<form class="search-pill" role="search" action="/cautare" method="get" style="max-width:560px">' + (Icon 'cauta' 18) + '<input type="search" name="q" placeholder="Ce cauți?" aria-label="Ce cauți?"><button type="submit">Caută</button></form><p><a class="btn btn--primary" href="/">Prima pagină</a></p></div></section><div style="height:96px"></div>')
 $html404 = Page-Html 'Pagina nu a fost găsită' '' '/404' $m.ToString() '' ''
-$html404 = $html404.Replace('<head>', '<head><meta name="robots" content="noindex">')
-[IO.File]::WriteAllText((Join-Path $OUT '404.html'), $html404, $utf8)
+if (-not $GitHub) { $html404 = $html404.Replace('<head>', '<head><meta name="robots" content="noindex">') }
+[IO.File]::WriteAllText((Join-Path $OUT '404.html'), (Fix-Urls $html404), $utf8)
 
 # redirecționări
 foreach ($r in $NAV.redirectionari) {
@@ -908,7 +931,13 @@ foreach ($e in $SITEMAP) {
 }
 [void]$sb.Append('</urlset>')
 [IO.File]::WriteAllText((Join-Path $OUT 'sitemap.xml'), $sb.ToString(), $utf8)
-[IO.File]::WriteAllText((Join-Path $OUT 'robots.txt'), "User-agent: *`nAllow: /`nSitemap: $SITEURL/sitemap.xml`n", $utf8)
+if ($GitHub) {
+  # copia de pe GitHub e doar pentru previzualizare: nu vrem să apară în Google
+  [IO.File]::WriteAllText((Join-Path $OUT 'robots.txt'), "User-agent: *`nDisallow: /`n", $utf8)
+  [IO.File]::WriteAllText((Join-Path $OUT '.nojekyll'), '', $utf8)
+} else {
+  [IO.File]::WriteAllText((Join-Path $OUT 'robots.txt'), "User-agent: *`nAllow: /`nSitemap: $SITEURL/sitemap.xml`n", $utf8)
+}
 $fav = Join-Path $TEMA 'img\favicon.png'
 if (Test-Path $fav) { Copy-Item $fav (Join-Path $OUT 'favicon.ico') -Force }
 $ht = @'
@@ -946,8 +975,10 @@ if (-not $FaraFisiere) {
   $linked = 0; $copied = 0
   foreach ($fr in $FILE_ROOTS) {
     if (-not (Test-Path $fr.dir)) { continue }
+    if ($GitHub -and $fr.url -eq '/sites/default/files/') { continue }   # pe GitHub, fișierele vechi rămân pe cnvais.ro
     $dstRoot = Join-Path $OUT $fr.out
     foreach ($f in [IO.Directory]::EnumerateFiles($fr.dir, '*', [IO.SearchOption]::AllDirectories)) {
+      if ([IO.Path]::GetFileName($f).StartsWith('.')) { continue }
       $dst = Join-Path $dstRoot $f.Substring($fr.dir.Length).TrimStart('\')
       if ([IO.File]::Exists($dst)) {
         if ((New-Object IO.FileInfo $dst).Length -eq (New-Object IO.FileInfo $f).Length) { continue }

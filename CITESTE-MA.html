@@ -174,6 +174,7 @@
       <li><a href="#construire">Cum reconstruiești site-ul</a></li>
       <li><a href="#previzualizare">Cum vezi site-ul local</a></li>
       <li><a href="#publicare">Cum publici site-ul</a></li>
+      <li><a href="#github">Copia de pe GitHub</a></li>
       <li><a href="#de-stiut">Bine de știut</a></li>
     </ol>
   </nav>
@@ -242,6 +243,10 @@
         <div class="folder">
           <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>scripturi\</div>
           <p><code>construieste-site.ps1</code> generează site-ul, <code>porneste-server.ps1</code> îl deschide local. <code>importa-continut.ps1</code> a fost folosit o singură dată, la preluarea conținutului vechi.</p>
+        </div>
+        <div class="folder">
+          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>.github\workflows\</div>
+          <p>Instrucțiunile după care GitHub construiește și publică previzualizarea site-ului. Vezi <a href="#github">Copia de pe GitHub</a>.</p>
         </div>
       </div>
     </section>
@@ -387,8 +392,32 @@ Aici scrii textul anunțului...</pre>
       <p>Fișierul <code>.htaccess</code> este pentru serverele Apache, folosite de cele mai multe găzduiri din România. Pe alt tip de server trebuie doar setat <code>404.html</code> ca pagină de eroare.</p>
     </section>
 
+    <section id="github">
+      <div class="sec-head"><span class="sec-head__n">09</span><h2>Copia de pe GitHub</h2></div>
+      <p>Textele, scripturile și tema sunt păstrate și în depozitul <a href="https://github.com/catalinacojocaru/site-alecsandri">catalinacojocaru/site-alecsandri</a>. La fiecare urcare, GitHub construiește singur site-ul și îl afișează ca previzualizare la adresa <a href="https://catalinacojocaru.github.io/site-alecsandri/">catalinacojocaru.github.io/site-alecsandri</a>.</p>
+      <h3>Cum urci modificările</h3>
+      <div class="code">
+        <div class="code__label">PowerShell, în folderul Site scoala</div>
+        <button class="copy" type="button">Copiază</button>
+<pre>git add -A
+git commit -m "Ce ai schimbat, pe scurt"
+git push</pre>
+      </div>
+      <p>După 2–3 minute, previzualizarea de pe GitHub arată modificările. Progresul se vede în fila <strong>Actions</strong> a depozitului: un cerc galben înseamnă că se construiește, o bifă verde că e gata, iar un X roșu că a apărut o eroare. Dacă ai modificat ceva direct pe GitHub sau de pe alt calculator, rulează întâi <code>git pull</code>.</p>
+      <h3>Ce nu se urcă pe GitHub</h3>
+      <ul class="facts">
+        <li><strong>Folderul <code>site\</code></strong>E rezultatul generat. GitHub îl construiește singur, cu scriptul din <code>.github\workflows\pagini.yml</code>.</li>
+        <li><strong>Documentele și pozele site-ului vechi</strong><code>continut-original\fisiere\</code> are 3,8 GB, iar câteva fișiere depășesc limita GitHub de 100 MB. Rămân pe calculator și pe serverul școlii; păstrează și o copie de siguranță separată. În previzualizarea de pe GitHub, aceste documente și poze se deschid direct de pe cnvais.ro.</li>
+        <li><strong>Documentele noi din <code>fisiere\</code></strong>Se urcă pe GitHub, dar fiecare trebuie să aibă sub 100 MB. Video-urile mari pune-le pe YouTube și adaugă doar linkul.</li>
+      </ul>
+      <div class="note note--tip">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2zm-3 18h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+        <p>Previzualizarea de pe GitHub are o etichetă ascunsă care îi cere lui Google să n-o indexeze, ca oamenii să nu ajungă la ea în locul site-ului oficial. Site-ul adevărat rămâne cel urcat prin FTP pe găzduirea școlii.</p>
+      </div>
+    </section>
+
     <section id="de-stiut">
-      <div class="sec-head"><span class="sec-head__n">09</span><h2>Bine de știut</h2></div>
+      <div class="sec-head"><span class="sec-head__n">10</span><h2>Bine de știut</h2></div>
       <div class="note note--warn">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22zm-1 7h2v6h-2zm0 8h2v2h-2z" fill="currentColor"/></svg>
         <p><strong>Fișierele <code>.json</code></strong> (meniul, subsolul, datele de contact) se strică ușor. Ai grijă la virgule și ghilimele: un JSON greșit oprește construirea cu o eroare, iar site-ul rămâne cel de dinainte. Ghilimelele românești <span style="white-space:nowrap">(„ ”)</span> din texte sunt în regulă; problema apare doar dacă lipsește o ghilimea dreaptă ("). Fă o copie a fișierului înainte să-l modifici.</p>

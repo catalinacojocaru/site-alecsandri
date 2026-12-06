@@ -1,0 +1,50 @@
+# Construiește site-ul și îl publică pe GitHub Pages la fiecare push în ramura main.
+# Adresa: https://<utilizator>.github.io/<depozit>/
+# Este o previzualizare: documentele și pozele vechi se deschid de pe cnvais.ro,
+# iar paginile au „noindex”, ca să nu apară în Google în locul site-ului oficial.
+
+name: Publică site-ul pe GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construieste:
+    runs-on: windows-latest
+    steps:
+      - name: Descarcă fișierele din depozit
+        uses: actions/checkout@v4
+
+      - name: Construiește site-ul
+        shell: cmd
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripturi\construieste-site.ps1 -GitHub -Baza "/${{ github.event.repository.name }}"
+
+      - name: Pregătește GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Încarcă site-ul
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publica:
+    needs: construieste
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicare.outputs.page_url }}
+    steps:
+      - name: Publică pe GitHub Pages
+        id: publicare
+        uses: actions/deploy-pages@v5
