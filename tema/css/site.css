@@ -205,9 +205,11 @@ button { font: inherit; }
 
 /* textul articolelor (vine din conținutul vechi) */
 .prose { font-size: 18px; line-height: 1.7; color: var(--text); overflow-wrap: break-word; }
-.prose > * + * { margin-top: 1em; }
-.prose p, .prose ul, .prose ol, .prose table, .prose blockquote { margin-top: 0; margin-bottom: 0; }
-.prose > * + *, .prose li + li { margin-top: 0.75em; }
+/* spațiul dintre paragrafe: și pentru paragrafele aflate în interiorul altor blocuri (div-uri din conținutul vechi) */
+.prose :where(ul, ol, table, blockquote) { margin: 0; }
+.prose > * + *, .prose :where(* + p, * + ul, * + ol, * + blockquote, * + figure, * + .table-wrap) { margin-top: 1em; }
+.prose li + li { margin-top: 0.75em; }
+.prose [id] { scroll-margin-top: 110px; }
 .prose h2, .prose h3, .prose h4 { font-family: var(--head); color: var(--strong); line-height: 1.1; }
 .prose h2 { font-size: 32px; font-weight: 800; text-transform: uppercase; margin-top: 1.4em; }
 .prose h3 { font-size: 26px; font-weight: 700; margin-top: 1.2em; }
@@ -236,6 +238,28 @@ button { font: inherit; }
 .prose th, .prose tr:first-child td strong { color: var(--strong); }
 .prose td p { margin: 0; }
 @media (min-width: 900px) { .prose .text-align-justify { text-align: justify; hyphens: auto; } }
+.prose .eyebrow + h2 { margin-top: 10px; }
+
+/* ---------- repere și cronologie (folosite pe pagina de istoric) ---------- */
+.page-top { padding-top: 40px; }
+.repere { display: flex; flex-wrap: wrap; gap: 20px 40px; background: var(--cream); border-radius: 24px; padding: 28px 32px; }
+.reper { flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; }
+.reper__an { font-family: var(--head); font-size: 52px; font-weight: 800; line-height: 1; color: var(--accent); }
+.reper__text { font-size: 16px; line-height: 1.45; color: var(--text); }
+.prose .cronologie { margin-top: 28px; }
+.cronologie__pas { display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 28px 0; border-top: 1px solid var(--line-2); }
+.cronologie__an { flex: 0 0 112px; font-family: var(--head); font-size: 44px; font-weight: 800; line-height: 1; color: var(--accent); }
+.cronologie__text { flex: 1 1 420px; min-width: 0; line-height: 1.75; }
+.prose .cronologie h3 { margin: 0; padding-top: 6px; font-size: 24px; line-height: 1.15; }
+.prose .cronologie h3 + p { margin-top: 10px; }
+.prose .poze { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.poze__grila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.poze__grila > div { display: flex; flex-direction: column; gap: 6px; }
+.prose .poze img { display: block; width: 100%; }
+.poze__grila img { aspect-ratio: 16 / 10; object-fit: cover; }
+.poze__eticheta { font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-2); }
+.poze figcaption { font-size: 15px; line-height: 1.55; color: var(--muted); }
+.poze--una { max-width: 527px; }
 
 .note { background: var(--cream); border-radius: 20px; padding: 22px 26px; display: flex; align-items: flex-start; gap: 16px; }
 .note svg { flex: none; color: var(--accent); margin-top: 2px; }
@@ -438,6 +462,7 @@ mark { background: #F7E3BF; color: inherit; border-radius: 3px; padding: 0 2px; 
   .dark, .more, .archive { padding-top: 64px; padding-bottom: 64px; }
   .band { padding-top: 88px; padding-bottom: 88px; }
   .layout { padding-top: 40px; padding-bottom: 64px; }
+  .page-top { padding-top: 32px; }
   .search-pill { flex-basis: 100%; }
 }
 @media (max-width: 640px) {
@@ -463,6 +488,11 @@ mark { background: #F7E3BF; color: inherit; border-radius: 3px; padding: 0 2px; 
   .prose { font-size: 17px; }
   .prose h2 { font-size: 26px; }
   .prose img.align-left, .prose img.align-right { float: none; max-width: 100%; margin: 0; }
+  .repere { padding: 24px; gap: 18px 32px; }
+  .reper__an { font-size: 44px; }
+  .cronologie__pas { padding: 24px 0; }
+  .cronologie__an { font-size: 36px; }
+  .prose .cronologie h3 { font-size: 22px; padding-top: 0; }
   .row-card { gap: 16px; padding: 16px; }
   .date-block { width: 72px; height: 72px; }
   .date-block b { font-size: 30px; }
@@ -470,6 +500,9 @@ mark { background: #F7E3BF; color: inherit; border-radius: 3px; padding: 0 2px; 
   .row-card__title { font-size: 19px; }
   .lightbox { padding: 56px 8px; }
   .pager a, .pager span.pager__num { width: 40px; height: 40px; }
+}
+@media (max-width: 480px) {
+  .poze__grila { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 /* telefoanele înguste (360–420 px): sigla, numele și butoanele rămân pe un singur rând */
 @media (max-width: 420px) {

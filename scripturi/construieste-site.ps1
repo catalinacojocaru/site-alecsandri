@@ -265,6 +265,7 @@ function Read-Page([IO.FileInfo]$f) {
   return [pscustomobject]@{
     file = $f.Name; titlu = $titlu; adresa = $adresa.TrimEnd('/'); data = $date; cats = $pcats; main = $main; isArticle = $isArticle
     imagine = $meta['imagine']; galerie = $gal; atasamente = $att; video = $vid; sapou = $meta['sapou']; descriere = $meta['descriere']; corp = $body.Trim()
+    supratitlu = $meta['supratitlu']; sus = ''; laterala = ''
     docs = $null; html = $null; text = ''
   }
 }
@@ -490,6 +491,16 @@ function Process-Body($p) {
   }
   return $b.Trim()
 }
+# blocurile marcate în conținut: <!-- sus --> … <!-- /sus --> ajunge pe toată lățimea, sub antet,
+# iar <!-- laterala --> … <!-- /laterala --> ajunge sus în coloana din dreapta
+$RX_BLOC = New-Object regex '<!--\s*(sus|laterala)\s*-->(.*?)<!--\s*/\s*\1\s*-->', 'Singleline, IgnoreCase'
+function Split-Blocks($p) {
+  if (-not $p.html) { return }
+  $bl = @{ sus = ''; laterala = '' }
+  $p.html = (Replace-Matches $p.html $RX_BLOC { param($mt) $bl[$mt.Groups[1].Value.ToLowerInvariant()] += $mt.Groups[2].Value.Trim(); '' }).Trim()
+  $p.sus = $bl['sus']
+  $p.laterala = $bl['laterala']
+}
 
 function YouTubeId([string]$u) {
   $m = [regex]::Match($u, '(?:youtu\.be/|[?&]v=|/embed/|/shorts/|/live/)([A-Za-z0-9_-]{11})')
@@ -637,7 +648,7 @@ Say 'Folderul site a fost pregătit'
 
 # ---------------------------------------------------------------- articole și pagini
 $INDEX = New-Object System.Collections.Generic.List[object]
-foreach ($p in $PAGES) { $p.html = Process-Body $p; $p.text = PlainText (([string]$p.sapou) + ' ' + $p.html) }
+foreach ($p in $PAGES) { $p.html = Process-Body $p; Split-Blocks $p; $p.text = PlainText (([string]$p.sapou) + ' ' + $p.html) }
 
 foreach ($p in $PAGES) {
   if ($p.adresa -eq '/contact' -or $p.adresa -eq '') { continue }
@@ -665,11 +676,13 @@ foreach ($p in $PAGES) {
     if ($p.data) { [void]$m.Append('<time class="meta-date" datetime="' + $p.data.ToString('yyyy-MM-ddTHH:mm') + '">' + (DataLunga $p.data) + '</time>') }
     [void]$m.Append('</div>')
   }
+  if ($p.supratitlu) { [void]$m.Append('<p class="eyebrow">' + (Esc $p.supratitlu) + '</p>') }
   [void]$m.Append('<h1 class="' + (TitleClass $p.titlu 'art-head__title') + '">' + (Esc $p.titlu) + '</h1>')
   if ($p.sapou) { [void]$m.Append('<div class="art-head__lead">' + $(if ($p.sapou.TrimStart().StartsWith('<')) { $p.sapou } else { '<p>' + (Esc $p.sapou) + '</p>' }) + '</div>') }
   [void]$m.Append('</div>')
   if ($headerImg) { [void]$m.Append('<div class="art-head__media"><img src="' + (Esc (Img $headerImg 'mare')) + '" alt="" fetchpriority="high"></div>') }
   [void]$m.Append('</section>')
+  if ($p.sus) { [void]$m.Append('<div class="wrap page-top">' + $p.sus + '</div>') }
 
   # conținut + coloana laterală
   $docs = New-Object System.Collections.Generic.List[object]
@@ -677,6 +690,7 @@ foreach ($p in $PAGES) {
   foreach ($d in $p.docs) { $docs.Add($d) }
   $landing = (-not $p.html) -and $TRAIL.ContainsKey($p.adresa) -and $TRAIL[$p.adresa][-1].copii
   $side = New-Object Text.StringBuilder
+  if ($p.laterala) { [void]$side.Append($p.laterala) }
   if ($p.isArticle) {
     [void]$side.Append((DocsCard $docs))
     [void]$side.Append((LinksCard))

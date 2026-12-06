@@ -316,6 +316,7 @@ Aici scrii textul anunțului...</pre>
           <tr><td><code>atasament</code></td><td>Un document în coloana „Documente atașate”. Numele afișat se scrie după bara verticală: <code>atasament: /fisiere/regulament.pdf | Regulamentul concursului</code></td></tr>
           <tr><td><code>video</code></td><td>Link YouTube; video-ul apare încorporat în pagină. Câte un rând pentru fiecare video.</td></tr>
           <tr><td><code>sapou</code></td><td>Fraza scurtă de sub titlu.</td></tr>
+          <tr><td><code>supratitlu</code></td><td>Eticheta mică, roșie, de deasupra titlului (de exemplu <code>Scurt istoric · din 1880</code>).</td></tr>
           <tr><td><code>descriere</code></td><td>Textul care apare în Google și când pagina e distribuită pe Facebook. Dacă lipsește, se ia începutul articolului.</td></tr>
           <tr><td><code>adresa</code></td><td>Adresa paginii, dacă vrei alta decât numele fișierului (de exemplu <code>/admitere-clasa-ix</code>).</td></tr>
           <tr><td><code>ascuns: da</code></td><td>Pagina nu se publică.</td></tr>
@@ -338,6 +339,15 @@ Aici scrii textul anunțului...</pre>
         <div>[Regulament](/fisiere/regulament.pdf)<br>scris singur pe un rând</div><div>Document de descărcat, cu iconiță și mărimea fișierului</div>
       </div>
       <p>Paginile preluate de pe site-ul vechi sunt fișiere <code>.html</code>. Le modifici la fel, doar că textul de sub <code>---</code> e cod HTML (de exemplu <code>&lt;p&gt;...&lt;/p&gt;</code> pentru un paragraf).</p>
+      <p>În fișierele <code>.html</code> poți muta o bucată din text în afara coloanei principale, încadrând-o între două comentarii:</p>
+      <ul>
+        <li><code>&lt;!-- sus --&gt;</code> … <code>&lt;!-- /sus --&gt;</code>: bucata apare pe toată lățimea paginii, sub titlu și poză;</li>
+        <li><code>&lt;!-- laterala --&gt;</code> … <code>&lt;!-- /laterala --&gt;</code>: bucata apare sus, în coloana din dreapta.</li>
+      </ul>
+      <div class="note note--tip">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2zm-3 18h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+        <p><strong>Model de cronologie:</strong> pagina de istoric (<code>continut\pagini\istoricul-colegiului-national-vasile-alecsandri-din-iasi.html</code>) folosește banda de ani importanți (<code>repere</code>), cardul închis „Sari la perioada” (<code>side-dark</code>), rândurile pe ani (<code>cronologie__pas</code>) și perechile de poze „Atunci / Azi” (<code>poze</code>). Copiază de acolo blocurile dacă vrei aceeași așezare pe altă pagină.</p>
+      </div>
     </section>
 
     <section id="construire">
