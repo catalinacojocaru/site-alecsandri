@@ -383,14 +383,32 @@ $RX_ROOTURL = New-Object regex '(\s(?:href|src|value|action|data-list-base|data-
 $RX_OLDFILE = New-Object regex '(\s(?:href|src)=")/sites/default/files/([^"]*)'
 # pe GitHub, fișierele vechi descărcate deja (pozele) se pun direct în site; restul se deschid din depozit
 $GHLOCAL = @{}
-$OLDFILE_EVAL = [Text.RegularExpressions.MatchEvaluator] {
-  param($m)
-  $local = LocalFile ('/sites/default/files/' + [Net.WebUtility]::HtmlDecode($m.Groups[2].Value))
-  if ($local -and (LfsSize $local) -lt 0) { $GHLOCAL[$local] = $true; return $m.Value }
-  return $m.Groups[1].Value + $FISDE + '/' + $m.Groups[2].Value
+function Fix-OldFile($mt) {
+  $path = [Net.WebUtility]::HtmlDecode($mt.Groups[2].Value)
+  $local = LocalFile ('/sites/default/files/' + $path)
+  if ($local -and (LfsSize $local) -lt 0) { $GHLOCAL[$local] = $true; return $mt.Value }
+  # GitHub trimite PDF-urile din depozit doar ca descărcare; pagina /document/ le afișează în browser
+  $clean = [uri]::UnescapeDataString(($path -split '[?#]')[0])
+  if ($mt.Groups[1].Value.TrimStart().StartsWith('href') -and $clean -match '\.pdf$') {
+    return $mt.Groups[1].Value + '/document/?f=' + [uri]::EscapeDataString($clean).Replace('%2F', '/')
+  }
+  return $mt.Groups[1].Value + $FISDE + '/' + $mt.Groups[2].Value
+}
+# PDF-urile se deschid într-o fereastră nouă
+$RX_PDFLINK = New-Object regex '<a\b[^>]*?\shref="[^"]+?\.pdf(?:[?#][^"]*)?"[^>]*>', 'IgnoreCase'
+function Pdf-NewWindow([string]$html) {
+  return Replace-Matches $html $RX_PDFLINK {
+    param($mt)
+    $tag = $mt.Value
+    if ($tag -match '\starget=') { return $tag }
+    $add = ' target="_blank"'
+    if ($tag -notmatch '\srel=') { $add += ' rel="noopener"' }
+    return $tag.Substring(0, $tag.Length - 1) + $add + '>'
+  }
 }
 function Fix-Urls([string]$html) {
-  if ($GitHub) { $html = $RX_OLDFILE.Replace($html, $OLDFILE_EVAL) }
+  $html = Pdf-NewWindow $html
+  if ($GitHub) { $html = Replace-Matches $html $RX_OLDFILE { param($mt) Fix-OldFile $mt } }
   if ($BAZA) {
     $html = $RX_ROOTURL.Replace($html, '${1}' + $BAZA + '/')
     $html = $html.Replace('url=/', 'url=' + $BAZA + '/').Replace('location.replace("/', 'location.replace("' + $BAZA + '/')
@@ -964,6 +982,125 @@ if ($GitHub) {
   # copia de pe GitHub e doar pentru previzualizare: nu vrem să apară în Google
   [IO.File]::WriteAllText((Join-Path $OUT 'robots.txt'), "User-agent: *`nDisallow: /`n", $utf8)
   [IO.File]::WriteAllText((Join-Path $OUT '.nojekyll'), '', $utf8)
+  # pagina care afișează PDF-urile din depozit (GitHub le trimite doar ca descărcare)
+  $viewer = @'
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Document</title><link rel="icon" href="/tema/img/favicon.png" type="image/png">
+<style>
+html,body{margin:0;height:100%}body{display:flex;flex-direction:column;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f1ea;color:#1f1a17}
+.bar{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#872825;color:#fff}
+.bar__name{flex:1;min-width:0;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:6px 12px}
+.btn:hover{background:rgba(255,255,255,.12)}
+.stare{max-width:520px;margin:14vh auto 0;padding:0 20px;text-align:center;font-size:16px;line-height:1.5}
+.progres{height:8px;background:#e3d9cd;border-radius:4px;overflow:hidden;margin-top:14px}
+.progres i{display:block;height:100%;width:0;background:#872825;transition:width .2s}
+iframe{flex:1;width:100%;border:0;background:#525659}
+body.lung{display:block;height:auto;background:#525659}.lung .bar{position:sticky;top:0;z-index:1}
+.pagini{padding:8px}.pagina{position:relative;max-width:1000px;margin:0 auto 8px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pagina canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+</style></head><body>
+<div class="bar"><a class="btn" href="/">Site</a><span class="bar__name" id="nume">Document</span><a class="btn" id="descarca" href="#">Descarcă</a></div>
+<div class="stare" id="stare"><p id="mesaj">Se încarcă documentul…</p><div class="progres" id="progres"><i id="bara"></i></div></div>
+<script>
+(function () {
+  var DE_LA = '__FISDE__';
+  var f = new URLSearchParams(location.search).get('f') || '';
+  var mesaj = document.getElementById('mesaj'), bara = document.getElementById('bara'), progres = document.getElementById('progres');
+  var dl = document.getElementById('descarca');
+  function gata(text) { mesaj.textContent = text; progres.hidden = true; }
+  var parti = f.split('/');
+  if (!/\.pdf$/i.test(f) || parti.some(function (s) { return s === '' || s === '.' || s === '..'; })) { dl.hidden = true; gata('Documentul nu a fost găsit.'); return; }
+  var nume = parti[parti.length - 1];
+  var url = DE_LA + '/' + parti.map(encodeURIComponent).join('/');
+  document.getElementById('nume').textContent = nume;
+  document.title = nume;
+  dl.href = url;
+
+  var PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.7.284/build/';
+  function cuPdfJs(blob) {
+    mesaj.textContent = 'Se pregătește documentul…';
+    return Promise.all([import(PDFJS + 'pdf.min.mjs'), blob.arrayBuffer()]).then(function (r) {
+      r[0].GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
+      return r[0].getDocument({ data: new Uint8Array(r[1]) }).promise;
+    }).then(function (doc) {
+      return doc.getPage(1).then(function (p1) {
+        var v1 = p1.getViewport({ scale: 1 });
+        var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        document.getElementById('stare').remove();
+        document.body.classList.add('lung');
+        var cont = document.createElement('div'); cont.className = 'pagini';
+        document.body.appendChild(cont);
+        // se desenează doar paginile din apropierea ecranului; celelalte se golesc, ca telefonul să nu rămână fără memorie
+        function goleste(el) {
+          if (el.sarcina) { el.sarcina.cancel(); el.sarcina = null; }
+          var c = el.querySelector('canvas'); if (c) { c.remove(); }
+        }
+        function deseneaza(el) {
+          doc.getPage(el.nr).then(function (p) {
+            if (!el.vizibila) { return; }
+            goleste(el);
+            var v = p.getViewport({ scale: 1 });
+            el.style.aspectRatio = v.width + ' / ' + v.height;
+            var vs = p.getViewport({ scale: el.clientWidth / v.width * dpr });
+            var c = document.createElement('canvas');
+            c.width = Math.floor(vs.width); c.height = Math.floor(vs.height);
+            el.appendChild(c);
+            el.sarcina = p.render({ canvasContext: c.getContext('2d'), viewport: vs });
+            el.sarcina.promise.catch(function () {});
+          });
+        }
+        var obs = new IntersectionObserver(function (intrari) {
+          intrari.forEach(function (it) {
+            var el = it.target;
+            if (it.isIntersecting && !el.vizibila) { el.vizibila = true; deseneaza(el); }
+            else if (!it.isIntersecting && el.vizibila) { el.vizibila = false; goleste(el); }
+          });
+        }, { rootMargin: '150% 0px' });
+        for (var i = 1; i <= doc.numPages; i++) {
+          var el = document.createElement('div');
+          el.className = 'pagina'; el.nr = i; el.setAttribute('aria-label', 'Pagina ' + i);
+          el.style.aspectRatio = v1.width + ' / ' + v1.height;
+          cont.appendChild(el); obs.observe(el);
+        }
+      });
+    });
+  }
+  fetch(url).then(function (r) {
+    if (!r.ok) { throw new Error(r.status); }
+    var total = +r.headers.get('Content-Length') || 0, primit = 0, bucati = [], cititor = r.body.getReader();
+    function citeste() {
+      return cititor.read().then(function (x) {
+        if (x.done) { return; }
+        bucati.push(x.value); primit += x.value.length;
+        if (total) {
+          bara.style.width = (100 * primit / total).toFixed(1) + '%';
+          mesaj.textContent = 'Se încarcă documentul: ' + Math.round(100 * primit / total) + '% din ' + (total / 1048576).toFixed(1).replace('.', ',') + ' MB';
+        }
+        return citeste();
+      });
+    }
+    return citeste().then(function () { return new Blob(bucati, { type: 'application/pdf' }); });
+  }).then(function (blob) {
+    var adresa = URL.createObjectURL(blob);
+    dl.href = adresa; dl.setAttribute('download', nume);
+    // pe calculator, browserul afișează singur PDF-ul; pe telefon, paginile le desenează PDF.js
+    var mobil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+    if (navigator.pdfViewerEnabled && !mobil) {
+      document.getElementById('stare').remove();
+      var fr = document.createElement('iframe'); fr.title = nume; fr.src = adresa;
+      document.body.appendChild(fr);
+      return;
+    }
+    return cuPdfJs(blob).catch(function () { gata('Browserul nu poate afișa PDF-ul aici. Apasă „Descarcă”.'); });
+  }).catch(function (e) {
+    if (e && e.message === '404') { dl.hidden = true; gata('Documentul nu a fost găsit.'); }
+    else { gata('Documentul nu a putut fi încărcat. Încearcă butonul „Descarcă”.'); }
+  });
+})();
+</script></body></html>
+'@
+  [void][IO.Directory]::CreateDirectory((Join-Path $OUT 'document'))
+  [IO.File]::WriteAllText((Join-Path $OUT 'document\index.html'), (Fix-Urls $viewer.Replace('__FISDE__', $FISDE)), $utf8)
 } else {
   [IO.File]::WriteAllText((Join-Path $OUT 'robots.txt'), "User-agent: *`nAllow: /`nSitemap: $SITEURL/sitemap.xml`n", $utf8)
 }

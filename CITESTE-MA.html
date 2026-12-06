@@ -399,7 +399,7 @@ Aici scrii textul anunțului...</pre>
     <section id="github">
       <div class="sec-head"><span class="sec-head__n">09</span><h2>Copia de pe GitHub</h2></div>
       <p>Depozitul <a href="https://github.com/catalinacojocaru/site-alecsandri">catalinacojocaru/site-alecsandri</a> conține tot ce trebuie pentru site-ul complet: textele, tema, scripturile, documentele noi din <code>fisiere\</code> și documentele vechi din <code>fisiere-vechi\</code>. Documentele și pozele sunt păstrate prin <strong>Git LFS</strong>, spațiul GitHub pentru fișiere mari. Așa intră și cele de peste 100 MB.</p>
-      <p>La fiecare urcare, GitHub construiește singur site-ul și îl afișează ca previzualizare la adresa <a href="https://catalinacojocaru.github.io/site-alecsandri/">catalinacojocaru.github.io/site-alecsandri</a>. Previzualizarea nu depinde de cnvais.ro: paginile și pozele micșorate sunt pe GitHub Pages, iar documentele (PDF-uri, video) se deschid direct din depozit.</p>
+      <p>La fiecare urcare, GitHub construiește singur site-ul și îl afișează ca previzualizare la adresa <a href="https://catalinacojocaru.github.io/site-alecsandri/">catalinacojocaru.github.io/site-alecsandri</a>. Previzualizarea nu depinde de cnvais.ro: paginile și pozele micșorate sunt pe GitHub Pages, iar documentele vin direct din depozit. GitHub le trimite însă doar ca descărcare. De aceea, PDF-urile se deschid printr-o pagină de vizualizare (<code>/document/</code>), care le afișează în browser. Pe telefoane, paginile sunt desenate de PDF.js, biblioteca de afișare PDF de la Mozilla, încărcată de pe jsDelivr. Celelalte documente (Word, video) se descarcă. Pe serverul școlii nu e nevoie de toate acestea: PDF-urile se deschid direct, ca pe cnvais.ro.</p>
       <h3>Cum urci modificările</h3>
       <div class="code">
         <div class="code__label">PowerShell, în folderul Site scoala</div>
@@ -445,6 +445,7 @@ powershell -ExecutionPolicy Bypass -File scripturi\construieste-site.ps1</pre>
         <p><strong>Fișierele <code>.json</code></strong> (meniul, subsolul, datele de contact) se strică ușor. Ai grijă la virgule și ghilimele: un JSON greșit oprește construirea cu o eroare, iar site-ul rămâne cel de dinainte. Ghilimelele românești <span style="white-space:nowrap">(„ ”)</span> din texte sunt în regulă; problema apare doar dacă lipsește o ghilimea dreaptă ("). Fă o copie a fișierului înainte să-l modifici.</p>
       </div>
       <ul class="facts">
+        <li><strong>PDF-urile</strong>Se deschid într-o fereastră nouă, ca vizitatorul să nu piardă pagina de pe care a venit. Scriptul face asta singur la fiecare construire, pentru toate linkurile spre PDF-uri.</li>
         <li><strong>Căutarea</strong>Funcționează fără server special: lista cu toate paginile (<code>/cautare/index.json</code>) se generează la fiecare construire.</li>
         <li><strong>Fonturi și video</strong>Fonturile (Barlow) se încarcă de la Google Fonts. Video-urile YouTube folosesc varianta fără cookie-uri (youtube-nocookie.com).</li>
         <li><strong>Pozele generice</strong>Fațada școlii și totemul, folosite la foarte multe articole, sunt listate în <code>setari.json</code> la <code>imaginiGenerice</code>. La articolele care le folosesc, site-ul afișează data în loc să repete aceeași poză.</li>
