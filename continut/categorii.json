@@ -1,0 +1,16 @@
+[
+  { "nume": "Evenimente", "adresa": "/evenimente", "tip": "articole", "descriere": "Anunțuri, examene, activități și tot ce se întâmplă în colegiu, de la cel mai nou la cel mai vechi." },
+  { "nume": "Proiecte", "adresa": "/proiecte", "tip": "articole", "descriere": "Proiectele europene, educative și educaționale la care participă elevii și profesorii colegiului." },
+  { "nume": "Concursuri și olimpiade", "adresa": "/concursuri-si-olimpiade", "tip": "articole", "descriere": "Olimpiade, concursuri școlare și rezultatele alecsandriștilor." },
+  { "nume": "Resurse educaționale", "adresa": "/resurse-educationale", "tip": "articole", "descriere": "Materiale utile pentru elevi, părinți și profesori." },
+  { "nume": "Premii și distincții", "adresa": "/premii-si-distinctii", "tip": "articole", "descriere": "Premiile și distincțiile obținute de elevii și profesorii colegiului." },
+  { "nume": "Liceul nostru în presă", "adresa": "/liceul-nostru-presa", "tip": "articole", "descriere": "Ce a scris presa despre Colegiul Național „Vasile Alecsandri”." },
+  { "nume": "Activități elevi", "adresa": "/activitati-elevi", "tip": "articole", "descriere": "Activitățile organizate de Consiliul elevilor și de elevii colegiului." },
+  { "nume": "Euclid", "adresa": "/euclid", "tip": "articole", "eticheta": true, "parinte": "Concursuri și olimpiade", "descriere": "Concursul de matematică „Euclid” și informații despre clasa a V-a." },
+  { "nume": "Micii alecsandriști", "adresa": "/micii-alecsandristi", "tip": "articole", "eticheta": true, "parinte": "Concursuri și olimpiade", "descriere": "Admiterea și selecția elevilor în clasa a V-a." },
+  { "nume": "Proiecte europene", "adresa": "/proiecte-europene", "tip": "articole", "eticheta": true, "parinte": "Proiecte", "descriere": "Proiecte Erasmus+, eTwinning și alte parteneriate internaționale ale colegiului." },
+  { "nume": "Proiecte educative", "adresa": "/proiecte-educative", "tip": "articole", "eticheta": true, "parinte": "Proiecte", "descriere": "Proiectele educative desfășurate în colegiu." },
+  { "nume": "Proiecte educaționale", "adresa": "/proiecte-educationale", "tip": "articole", "eticheta": true, "parinte": "Proiecte", "descriere": "Proiectele educaționale ale colegiului." },
+  { "nume": "Catedre", "adresa": "/catedre", "tip": "pagini", "descriere": "Fiecare catedră are pagina ei, cu profesori, activități și rezultate." },
+  { "nume": "Reviste", "adresa": "/reviste", "tip": "pagini", "descriere": "Revistele școlare ale colegiului." }
+]

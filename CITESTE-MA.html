@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghidul site-ului – Colegiul Național „Vasile Alecsandri” Iași</title>
+<link rel="icon" href="tema/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #872825; --accent-dark: #5E1816; --gold: #E0A64B;
+    --bg: #FBF8F3; --cream: #F6F0E6; --white: #FFFFFF;
+    --ink: #1F1B1A; --strong: #2B2726; --text: #3B3634; --muted: #6B625E;
+    --line: #E5DDD2; --line-2: #EFE8DF;
+    --head: 'Barlow Semi Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
+    --body: 'Barlow', 'Segoe UI', Arial, sans-serif;
+    --mono: Consolas, 'Cascadia Mono', 'Courier New', monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 18px; line-height: 1.6; }
+  a { color: var(--accent); }
+  code { font-family: var(--mono); font-size: 0.86em; background: var(--cream); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; color: var(--strong); overflow-wrap: anywhere; }
+  h1, h2, h3 { font-family: var(--head); color: var(--ink); line-height: 1.1; margin: 0; }
+  strong { color: var(--strong); }
+
+  /* antet */
+  .top { background: var(--accent); color: #FFF; }
+  .top__in { max-width: 1200px; margin: 0 auto; padding: 40px 24px 44px; display: flex; gap: 24px; align-items: center; }
+  .top__logo { width: 76px; height: 76px; flex: none; background: #FFF; border-radius: 18px; padding: 10px; }
+  .top__logo img { width: 100%; height: 100%; display: block; }
+  .top__eyebrow { font-family: var(--head); font-weight: 700; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
+  .top h1 { color: #FFF; font-size: clamp(34px, 5vw, 54px); text-transform: uppercase; }
+  .top__lead { margin: 10px 0 0; max-width: 760px; color: #F3E3E2; }
+
+  /* aranjare */
+  .layout { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .toc { position: sticky; top: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 20px 14px; }
+  .toc__title { font-family: var(--head); font-weight: 700; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0 10px 8px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  .toc li { counter-increment: t; }
+  .toc a { display: flex; gap: 10px; padding: 7px 10px; border-radius: 10px; text-decoration: none; color: var(--strong); font-size: 16px; line-height: 1.3; }
+  .toc a::before { content: counter(t); font-family: var(--head); font-weight: 700; color: var(--accent); min-width: 14px; }
+  .toc a:hover, .toc a.is-active { background: var(--cream); }
+  .toc a.is-active { color: var(--accent); font-weight: 600; }
+
+  section { margin: 0 0 56px; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 22px; }
+  .sec-head__n { font-family: var(--head); font-weight: 700; font-size: 18px; color: var(--accent); }
+  .sec-head h2 { font-size: clamp(28px, 3.4vw, 38px); text-transform: uppercase; }
+  h3 { font-size: 24px; margin: 32px 0 12px; }
+  p { margin: 0 0 14px; }
+
+  /* pe scurt */
+  .quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .quick__card { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 22px; position: relative; }
+  .quick__n { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #FFF; font-family: var(--head); font-weight: 700; font-size: 20px; display: grid; place-items: center; margin-bottom: 14px; }
+  .quick__card h3 { margin: 0 0 6px; font-size: 22px; }
+  .quick__card p { margin: 0; font-size: 16px; color: var(--muted); }
+  .quick__card a { font-family: var(--head); font-weight: 700; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; display: inline-block; margin-top: 12px; }
+
+  /* foldere */
+  .folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .folder { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .folder__name { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--accent); display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .folder__name svg { flex: none; color: var(--gold); }
+  .folder p { margin: 0; font-size: 16px; }
+  .folder--main { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+  .tag { display: inline-block; font-family: var(--head); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--accent); color: #FFF; border-radius: 999px; padding: 2px 9px; margin-left: auto; }
+  .tag--gold { background: var(--gold); color: var(--ink); }
+  .tag--dark { background: var(--strong); }
+
+  /* pași */
+  .steps { list-style: none; margin: 0 0 20px; padding: 0; counter-reset: s; }
+  .steps > li { counter-increment: s; position: relative; padding: 0 0 22px 58px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); font-family: var(--head); font-weight: 700; font-size: 19px; display: grid; place-items: center; background: var(--white); }
+  .steps > li::after { content: ''; position: absolute; left: 18px; top: 40px; bottom: 4px; width: 2px; background: var(--line); }
+  .steps > li:last-child::after { display: none; }
+  .steps > li > strong:first-child { display: block; font-family: var(--head); font-size: 21px; color: var(--ink); margin-bottom: 2px; }
+
+  /* cod */
+  .code { position: relative; background: var(--ink); color: #F3EDE6; border-radius: 16px; margin: 12px 0 18px; }
+  .code pre { margin: 0; padding: 18px 20px; overflow-x: auto; font-family: var(--mono); font-size: 15px; line-height: 1.6; }
+  .code__label { font-family: var(--head); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); padding: 12px 20px 0; }
+  .code .k { color: var(--gold); }
+  .code .c { color: #9C918B; }
+  .copy { position: absolute; top: 10px; right: 10px; border: 1px solid #4A4241; background: #2F2A29; color: #FFF; font-family: var(--head); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .copy:hover { background: var(--accent); border-color: var(--accent); }
+
+  /* tabele */
+  .table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--white); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; font-size: 16px; margin: 8px 0 18px; }
+  .table th, .table td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line-2); }
+  .table tr:last-child td { border-bottom: 0; }
+  .table th { background: var(--cream); font-family: var(--head); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .table td:first-child { white-space: nowrap; width: 1%; }
+  .table td:first-child code { font-weight: 700; color: var(--accent); overflow-wrap: normal; white-space: nowrap; }
+  .req { font-family: var(--head); font-weight: 700; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: block; margin-top: 4px; }
+
+  /* căsuțe */
+  .note { border-radius: 16px; padding: 16px 20px 16px 56px; margin: 14px 0 18px; position: relative; font-size: 17px; }
+  .note p:last-child { margin: 0; }
+  .note svg { position: absolute; left: 18px; top: 18px; }
+  .note--tip { background: #FFF7E8; border: 1px solid #F0D9A8; }
+  .note--tip svg { color: #B07A1E; }
+  .note--warn { background: #FBEDEC; border: 1px solid #E8C4C2; }
+  .note--warn svg { color: var(--accent); }
+
+  .compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; background: var(--white); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin: 8px 0 18px; font-size: 16px; }
+  .compare > div { padding: 10px 16px; border-bottom: 1px solid var(--line-2); }
+  .compare > div:nth-child(odd) { border-right: 1px solid var(--line-2); font-family: var(--mono); font-size: 15px; color: var(--strong); background: #FDFBF8; }
+  .compare > .compare__h { background: var(--cream) !important; font-family: var(--head) !important; font-weight: 700; font-size: 14px !important; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted) !important; }
+  .compare > div:nth-last-child(-n+2) { border-bottom: 0; }
+
+  .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .facts li { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; font-size: 17px; }
+  .facts li > strong:first-child { display: block; font-family: var(--head); font-size: 20px; color: var(--ink); margin-bottom: 2px; }
+
+  .foot { border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .toc { position: static; }
+    .toc ol { columns: 2; }
+    .quick { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 17px; }
+    .folders, .toc ol { grid-template-columns: 1fr; columns: 1; }
+    .top__in { flex-direction: column; align-items: flex-start; padding-top: 28px; }
+    .table td:first-child { white-space: normal; }
+    .compare { grid-template-columns: 1fr; }
+    .compare > div:nth-child(odd) { border-right: 0; border-bottom: 0; padding-bottom: 2px; }
+    .compare > .compare__h:nth-child(2) { display: none; }
+  }
+  @media print {
+    body { background: #FFF; font-size: 12pt; }
+    .top { background: #FFF; color: var(--ink); border-bottom: 3px solid var(--accent); }
+    .top h1 { color: var(--ink); }
+    .top__lead { color: var(--text); }
+    .layout { display: block; padding-top: 16px; }
+    .toc, .copy { display: none; }
+    section { break-inside: auto; margin-bottom: 28px; }
+    .code { background: #F6F0E6; color: var(--ink); border: 1px solid var(--line); }
+    .code .c { color: var(--muted); }
+    .code .k { color: var(--accent); }
+    .quick__card, .folder, .steps > li, .facts li, .note { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top__in">
+    <div class="top__logo"><img src="tema/img/logo.svg" alt="Sigla colegiului"></div>
+    <div>
+      <p class="top__eyebrow">Colegiul Național „Vasile Alecsandri” Iași</p>
+      <h1>Ghidul site-ului</h1>
+      <p class="top__lead">Site-ul este <strong style="color:#FFF">static</strong>: un script transformă fișierele text din folderul <code>continut</code> în pagini gata de pus pe internet, în folderul <code>site</code>. Nu are nevoie de bază de date, de PHP sau de actualizări de securitate și merge pe orice găzduire web.</p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Cuprins">
+    <p class="toc__title">Cuprins</p>
+    <ol>
+      <li><a href="#pe-scurt">Pe scurt</a></li>
+      <li><a href="#foldere">Ce găsești în folder</a></li>
+      <li><a href="#anunt">Cum adaugi un anunț</a></li>
+      <li><a href="#campuri">Câmpurile unui anunț</a></li>
+      <li><a href="#text">Cum scrii textul</a></li>
+      <li><a href="#construire">Cum reconstruiești site-ul</a></li>
+      <li><a href="#previzualizare">Cum vezi site-ul local</a></li>
+      <li><a href="#publicare">Cum publici site-ul</a></li>
+      <li><a href="#de-stiut">Bine de știut</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section id="pe-scurt">
+      <div class="sec-head"><span class="sec-head__n">01</span><h2>Pe scurt</h2></div>
+      <div class="quick">
+        <div class="quick__card">
+          <div class="quick__n">1</div>
+          <h3>Scrii anunțul</h3>
+          <p>Copiezi modelul din <code>continut\pagini</code>, îl completezi în Notepad și pui pozele în <code>fisiere</code>.</p>
+          <a href="#anunt">Cum adaug →</a>
+        </div>
+        <div class="quick__card">
+          <div class="quick__n">2</div>
+          <h3>Reconstruiești</h3>
+          <p>Rulezi o singură comandă în PowerShell. Paginile noi apar în folderul <code>site</code>.</p>
+          <a href="#construire">Comanda →</a>
+        </div>
+        <div class="quick__card">
+          <div class="quick__n">3</div>
+          <h3>Publici</h3>
+          <p>Verifici site-ul în browser, apoi urci folderul <code>site</code> pe găzduire, prin FTP.</p>
+          <a href="#publicare">Cum public →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="foldere">
+      <div class="sec-head"><span class="sec-head__n">02</span><h2>Ce găsești în folder</h2></div>
+      <div class="folders">
+        <div class="folder folder--main">
+          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>continut\pagini\<span class="tag">Aici lucrezi</span></div>
+          <p>Câte un fișier pentru fiecare articol sau pagină. Sunt 595, preluate de pe site-ul vechi.</p>
+        </div>
+        <div class="folder folder--main">
+          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>fisiere\<span class="tag">Aici lucrezi</span></div>
+          <p>Documentele și pozele noi (PDF, Word, JPG). Pe site apar la adresa <code>/fisiere/...</code></p>
+        </div>
+        <div class="folder">
+          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="currentColor"/></svg>continut\setari.json</div>
+          <p>Numele școlii, datele de contact, programul cu părinții, textele de pe prima pagină și scurtăturile („Orar”, „Burse”...).</p>
+        </div>
+        <div class="folder">
+          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="currentColor"/></svg>continut\navigare.json</div>
+          <p>Meniul de sus, legăturile din bara roșie, coloanele din subsol, pagina „Informații publice” și siglele partenerilor.</p>
+        </div>
+        <div class="folder">
+          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="currentColor"/></svg>continut\categorii.json</div>
+          <p>Categoriile de articole (Evenimente, Proiecte...) și descrierile lor.</p>
+        </div>
+        <div class="folder">
+          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>site\<span class="tag tag--gold">Rezultatul</span></div>
+          <p>Site-ul gata de urcat pe server. Se regenerează de fiecare dată, deci nu modifica nimic direct aici.</p>
+        </div>
+        <div class="folder">
+          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>continut-original\<span class="tag tag--dark">Nu șterge</span></div>
+          <p>Copia neatinsă a site-ului vechi: textele (<code>continut.json</code>) și toate fișierele încărcate. Documentele vechi de pe site sunt luate de aici.</p>
+        </div>
+        <div class="folder">
+          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>tema\</div>
+          <p>Aspectul site-ului: <code>css\site.css</code> (culori, fonturi), <code>js\site.js</code> și sigla.</p>
+        </div>
+        <div class="folder">
+          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>scripturi\</div>
+          <p><code>construieste-site.ps1</code> generează site-ul, <code>porneste-server.ps1</code> îl deschide local. <code>importa-continut.ps1</code> a fost folosit o singură dată, la preluarea conținutului vechi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="anunt">
+      <div class="sec-head"><span class="sec-head__n">03</span><h2>Cum adaugi un anunț</h2></div>
+      <ol class="steps">
+        <li>
+          <strong>Copiază modelul</strong>
+          În <code>continut\pagini\</code> copiază fișierul <code>_model-articol.md</code> și redenumește-l, de exemplu <code>serbare-de-craciun-2026.md</code>. Numele fișierului devine adresa paginii: <code>/serbare-de-craciun-2026</code>.
+        </li>
+        <li>
+          <strong>Completează partea de sus</strong>
+          Deschide fișierul cu Notepad. Între cele două rânduri <code>---</code> scrii datele anunțului, iar dedesubt scrii textul:
+          <div class="code">
+            <div class="code__label">serbare-de-craciun-2026.md</div>
+            <button class="copy" type="button">Copiază</button>
+<pre>---
+<span class="k">titlu:</span> Serbarea de Crăciun 2026
+<span class="k">data:</span> 2026-12-18 12:00
+<span class="k">categorii:</span> Evenimente
+<span class="k">etichete:</span> Proiecte educative
+<span class="k">imagine:</span> /fisiere/2026/12/serbare.jpg
+<span class="k">galerie:</span> /fisiere/2026/12/serbare-1.jpg
+<span class="k">galerie:</span> /fisiere/2026/12/serbare-2.jpg
+<span class="k">video:</span> https://www.youtube.com/watch?v=XXXXXXXXXXX
+<span class="k">sapou:</span> Elevii claselor a V-a au pregătit un spectacol pentru părinți.
+---
+Aici scrii textul anunțului...</pre>
+          </div>
+        </li>
+        <li>
+          <strong>Șterge rândul „ascuns: da”</strong>
+          Modelul are acest rând ca să nu apară pe site. Cât timp rândul există, anunțul rămâne nepublicat, ceea ce e util pentru ciorne.
+        </li>
+        <li>
+          <strong>Pune pozele și documentele în <code>fisiere\</code></strong>
+          Poți face subfoldere, de exemplu <code>fisiere\2026\12\</code>. Pe site, adresa lor este <code>/fisiere/2026/12/nume.pdf</code>. Pozele se micșorează automat, deci le poți pune la mărimea originală.
+        </li>
+        <li>
+          <strong>Reconstruiește site-ul</strong>
+          Rulează comanda din secțiunea <a href="#construire">Cum reconstruiești site-ul</a>, apoi verifică anunțul în browser.
+        </li>
+      </ol>
+      <div class="note note--tip">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2zm-3 18h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+        <p><strong>Prima pagină</strong> arată automat cel mai nou articol în caseta „Anunț” și ultimele articole la „Noutăți”. Ca să fixezi alt anunț în casetă, scrie adresa lui în <code>setari.json</code>, la <code>"anunt": "/adresa-anuntului"</code>.</p>
+      </div>
+    </section>
+
+    <section id="campuri">
+      <div class="sec-head"><span class="sec-head__n">04</span><h2>Câmpurile unui anunț</h2></div>
+      <p>Toate câmpurile sunt opționale, în afară de <code>titlu</code>. Câmpurile goale sunt ignorate.</p>
+      <table class="table">
+        <thead><tr><th>Câmp</th><th>Ce face</th></tr></thead>
+        <tbody>
+          <tr><td><code>titlu</code><span class="req">obligatoriu</span></td><td>Titlul paginii.</td></tr>
+          <tr><td><code>data</code></td><td>Data publicării, scrisă ca <code>2026-12-18 12:00</code> sau <code>18.12.2026</code>. Ordinea articolelor și arhiva pe ani școlari se fac după ea.</td></tr>
+          <tr><td><code>categorii</code></td><td>Una sau mai multe, despărțite prin virgulă: Evenimente, Proiecte, Concursuri și olimpiade, Resurse educaționale, Premii și distincții, Liceul nostru în presă, Activități elevi. Fără categorie, fișierul devine o pagină simplă, nu un articol.</td></tr>
+          <tr><td><code>etichete</code></td><td>Subcategorii: Euclid, Micii alecsandriști, Proiecte europene, Proiecte educative, Proiecte educaționale.</td></tr>
+          <tr><td><code>imagine</code></td><td>Poza principală. Apare sus în articol și pe cardul din liste.</td></tr>
+          <tr><td><code>galerie</code></td><td>O poză din galeria foto. Scrii câte un rând <code>galerie:</code> pentru fiecare poză.</td></tr>
+          <tr><td><code>atasament</code></td><td>Un document în coloana „Documente atașate”. Numele afișat se scrie după bara verticală: <code>atasament: /fisiere/regulament.pdf | Regulamentul concursului</code></td></tr>
+          <tr><td><code>video</code></td><td>Link YouTube; video-ul apare încorporat în pagină. Câte un rând pentru fiecare video.</td></tr>
+          <tr><td><code>sapou</code></td><td>Fraza scurtă de sub titlu.</td></tr>
+          <tr><td><code>descriere</code></td><td>Textul care apare în Google și când pagina e distribuită pe Facebook. Dacă lipsește, se ia începutul articolului.</td></tr>
+          <tr><td><code>adresa</code></td><td>Adresa paginii, dacă vrei alta decât numele fișierului (de exemplu <code>/admitere-clasa-ix</code>).</td></tr>
+          <tr><td><code>ascuns: da</code></td><td>Pagina nu se publică.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="text">
+      <div class="sec-head"><span class="sec-head__n">05</span><h2>Cum scrii textul</h2></div>
+      <p>În fișierele <code>.md</code> sau <code>.txt</code> (ca modelul) textul se scrie simplu, iar scriptul îl formatează:</p>
+      <div class="compare">
+        <div class="compare__h">Ce scrii</div><div class="compare__h">Ce apare pe site</div>
+        <div>(un rând liber)</div><div>Paragraf nou</div>
+        <div>## Program</div><div><strong>Subtitlu</strong></div>
+        <div>- primul punct</div><div>Listă cu buline</div>
+        <div>1. primul pas</div><div>Listă numerotată</div>
+        <div>**text important**</div><div><strong>text important</strong></div>
+        <div>*text înclinat*</div><div><em>text înclinat</em></div>
+        <div>[Contact](/contact)</div><div><a href="#text">Contact</a> (link)</div>
+        <div>[Regulament](/fisiere/regulament.pdf)<br>scris singur pe un rând</div><div>Document de descărcat, cu iconiță și mărimea fișierului</div>
+      </div>
+      <p>Paginile preluate de pe site-ul vechi sunt fișiere <code>.html</code>. Le modifici la fel, doar că textul de sub <code>---</code> e cod HTML (de exemplu <code>&lt;p&gt;...&lt;/p&gt;</code> pentru un paragraf).</p>
+    </section>
+
+    <section id="construire">
+      <div class="sec-head"><span class="sec-head__n">06</span><h2>Cum reconstruiești site-ul</h2></div>
+      <p>Deschide PowerShell în folderul <code>Site scoala</code> și rulează:</p>
+      <div class="code">
+        <div class="code__label">PowerShell</div>
+        <button class="copy" type="button">Copiază</button>
+<pre>powershell -ExecutionPolicy Bypass -File scripturi\construieste-site.ps1</pre>
+      </div>
+      <p>Prima rulare durează în jur de 2 minute, pentru că micșorează toate pozele. Următoarele durează sub un minut, pentru că pozele deja pregătite nu se refac. Dacă n-ai adăugat poze sau fișiere noi, merge și mai repede așa:</p>
+      <div class="code">
+        <div class="code__label">PowerShell · varianta rapidă</div>
+        <button class="copy" type="button">Copiază</button>
+<pre>powershell -ExecutionPolicy Bypass -File scripturi\construieste-site.ps1 -FaraImagini -FaraFisiere</pre>
+      </div>
+      <div class="note note--tip">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2zm-3 18h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+        <p>Ca să deschizi PowerShell direct în folder: în File Explorer intră în <code>Site scoala</code>, scrie <code>powershell</code> în bara de adresă și apasă Enter.</p>
+      </div>
+      <p>La final, scriptul afișează <strong>atenționări</strong> dacă a găsit greșeli: o categorie scrisă greșit, o dată pe care n-o înțelege, un fișier din <code>fisiere\</code> care nu există sau două pagini cu aceeași adresă.</p>
+    </section>
+
+    <section id="previzualizare">
+      <div class="sec-head"><span class="sec-head__n">07</span><h2>Cum vezi site-ul local</h2></div>
+      <p>Înainte să publici, pornește serverul local:</p>
+      <div class="code">
+        <div class="code__label">PowerShell</div>
+        <button class="copy" type="button">Copiază</button>
+<pre>powershell -ExecutionPolicy Bypass -File scripturi\porneste-server.ps1</pre>
+      </div>
+      <p>Apoi deschide în browser <a href="http://localhost:8080">http://localhost:8080</a>. Oprești serverul cu <code>Ctrl+C</code>.</p>
+      <p>Poți lăsa serverul pornit cât timp reconstruiești site-ul dintr-o a doua fereastră PowerShell: reîncarci pagina în browser și vezi modificările.</p>
+    </section>
+
+    <section id="publicare">
+      <div class="sec-head"><span class="sec-head__n">08</span><h2>Cum publici site-ul</h2></div>
+      <ol class="steps">
+        <li>
+          <strong>Conectează-te prin FTP</strong>
+          Folosește un program FTP (de exemplu FileZilla), cu datele primite de la firma de găzduire.
+        </li>
+        <li>
+          <strong>Urcă tot conținutul folderului <code>site</code></strong>
+          Îl pui în folderul public al domeniului (de obicei <code>public_html</code> sau <code>www</code>), inclusiv fișierul ascuns <code>.htaccess</code>.
+        </li>
+        <li>
+          <strong>Prima dată durează mai mult</strong>
+          Sunt în jur de 9.600 de fișiere, aproximativ 4,3 GB, din cauza documentelor și pozelor vechi. Data viitoare, când FileZilla întreabă ce faci cu fișierele care există deja, alege „Suprascrie dacă sursa e mai nouă”: se urcă din nou doar paginile (sunt mici) și fișierele noi.
+        </li>
+      </ol>
+      <div class="note note--tip">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2zm-3 18h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+        <p>Adresele vechi de pe cnvais.ro sunt păstrate (de exemplu <code>/evenimente</code>, <code>/contact</code>, <code>/sites/default/files/...</code>), deci linkurile salvate de alții și rezultatele din Google funcționează în continuare.</p>
+      </div>
+      <p>Fișierul <code>.htaccess</code> este pentru serverele Apache, folosite de cele mai multe găzduiri din România. Pe alt tip de server trebuie doar setat <code>404.html</code> ca pagină de eroare.</p>
+    </section>
+
+    <section id="de-stiut">
+      <div class="sec-head"><span class="sec-head__n">09</span><h2>Bine de știut</h2></div>
+      <div class="note note--warn">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22zm-1 7h2v6h-2zm0 8h2v2h-2z" fill="currentColor"/></svg>
+        <p><strong>Fișierele <code>.json</code></strong> (meniul, subsolul, datele de contact) se strică ușor. Ai grijă la virgule și ghilimele: un JSON greșit oprește construirea cu o eroare, iar site-ul rămâne cel de dinainte. Ghilimelele românești <span style="white-space:nowrap">(„ ”)</span> din texte sunt în regulă; problema apare doar dacă lipsește o ghilimea dreaptă ("). Fă o copie a fișierului înainte să-l modifici.</p>
+      </div>
+      <ul class="facts">
+        <li><strong>Căutarea</strong>Funcționează fără server special: lista cu toate paginile (<code>/cautare/index.json</code>) se generează la fiecare construire.</li>
+        <li><strong>Fonturi și video</strong>Fonturile (Barlow) se încarcă de la Google Fonts. Video-urile YouTube folosesc varianta fără cookie-uri (youtube-nocookie.com).</li>
+        <li><strong>Pozele generice</strong>Fațada școlii și totemul, folosite la foarte multe articole, sunt listate în <code>setari.json</code> la <code>imaginiGenerice</code>. La articolele care le folosesc, site-ul afișează data în loc să repete aceeași poză.</li>
+        <li><strong>Documente lipsă de pe site-ul vechi</strong>17 documente erau deja stricate pe cnvais.ro (eroare 404). Linkurile lor au rămas în text, iar scriptul le numără într-o singură atenționare („29 legături spre fișiere vechi care lipsesc”). Dacă găsești documentele, pune-le în <code>continut-original\fisiere\</code> cu același nume și aceeași cale, iar atenționarea dispare.</li>
+      </ul>
+    </section>
+
+    <p class="foot">Ghid pentru site-ul Colegiului Național „Vasile Alecsandri” Iași · decembrie 2026</p>
+  </main>
+</div>
+
+<script>
+  // butoanele „Copiază”
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.parentElement.querySelector('pre').innerText;
+      var done = function () { btn.textContent = 'Copiat ✓'; setTimeout(function () { btn.textContent = 'Copiază'; }, 1600); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      } else { fallback(text); done(); }
+    });
+  });
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+  // cuprinsul evidențiază secțiunea curentă
+  var links = {};
+  document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && links[e.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('is-active'); });
+          links[e.target.id].classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+  }
+</script>
+</body>
+</html>

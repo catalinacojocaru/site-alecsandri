@@ -1,0 +1,165 @@
+{
+  "meniu": [
+    {
+      "titlu": "Despre noi", "link": "/despre-noi",
+      "copii": [
+        { "titlu": "Scurt istoric", "link": "/istoricul-colegiului-national-vasile-alecsandri-din-iasi" },
+        { "titlu": "Viziune și misiune", "link": "/viziunea-si-misiunea-colegiului" },
+        { "titlu": "Oferta educațională", "link": "/oferta-educationala" },
+        { "titlu": "Directorii liceului", "link": "/directorii-liceului" },
+        { "titlu": "Consiliul elevilor", "link": "/prezentarea-consiliului-elevilor",
+          "copii": [
+            { "titlu": "Prezentare", "link": "/prezentarea-consiliului-elevilor" },
+            { "titlu": "Componența", "link": "/componenta-consiliului-elevilor" },
+            { "titlu": "Activități elevi", "link": "/activitati-elevi" },
+            { "titlu": "Documente consiliu", "link": "/documente-consiliu" }
+          ]
+        },
+        { "titlu": "Analiza activității", "link": "/analiza-activitatii" },
+        { "titlu": "Oameni ai școlii", "link": "/oameni-ai-scolii" },
+        { "titlu": "Șefi de promoție", "link": "/sefi-de-promotie" },
+        { "titlu": "Premii și distincții", "link": "/premii-si-distinctii" },
+        { "titlu": "Liceul nostru în presă", "link": "/liceul-nostru-presa" },
+        { "titlu": "Biblioteca colegiului", "link": "/biblioteca-colegiului" }
+      ]
+    },
+    {
+      "titlu": "Catedre", "link": "/catedre",
+      "copii": [
+        { "titlu": "Limba și literatura română", "link": "/limba-si-literatura-romana" },
+        { "titlu": "Limbi moderne", "link": "/limbi-moderne" },
+        { "titlu": "Matematică", "link": "/matematica" },
+        { "titlu": "Fizică", "link": "/fizica" },
+        { "titlu": "Chimie și biologie", "link": "/chimie-si-biologie" },
+        { "titlu": "Istorie și geografie", "link": "/istorie-si-geografie" },
+        { "titlu": "Socio-umane", "link": "/socio-umane" },
+        { "titlu": "Religie", "link": "/religie" },
+        { "titlu": "Ed. fizică, ed. muzicală și ed. plastică", "link": "/ed-fizica-ed-muzicala-si-ed-plastica" },
+        { "titlu": "Informatică și ed. tehnologică", "link": "/informatica-si-ed-tehnologica" }
+      ]
+    },
+    {
+      "titlu": "Concursuri", "titluComplet": "Concursuri și olimpiade", "link": "/concursuri-si-olimpiade",
+      "copii": [
+        { "titlu": "Concursuri și olimpiade", "link": "/concursuri-si-olimpiade" },
+        { "titlu": "Euclid", "link": "/euclid" },
+        { "titlu": "Micii alecsandriști", "link": "/micii-alecsandristi" }
+      ]
+    },
+    { "titlu": "Resurse", "titluComplet": "Resurse educaționale", "link": "/resurse-educationale" },
+    {
+      "titlu": "Proiecte", "link": "/proiecte",
+      "copii": [
+        { "titlu": "Toate proiectele", "link": "/proiecte" },
+        { "titlu": "Proiecte europene", "link": "/proiecte-europene" },
+        { "titlu": "Proiecte educative", "link": "/proiecte-educative" },
+        { "titlu": "Proiecte educaționale", "link": "/proiecte-educationale" }
+      ]
+    },
+    { "titlu": "Evenimente", "link": "/evenimente" },
+    { "titlu": "Contact", "link": "/contact" }
+  ],
+  "baraSus": [
+    { "titlu": "Orar", "link": "/orar-2026-2027" },
+    { "titlu": "Burse", "link": "/burse-scolare-2026-2027" },
+    { "titlu": "Facebook", "link": "https://www.facebook.com/cnvais.oficial" },
+    { "titlu": "YouTube", "link": "https://www.youtube.com/channel/UC8rXRk_735-bVuSaRhabZdA" }
+  ],
+  "subsol": [
+    {
+      "titlu": "Informații publice",
+      "linkuri": [
+        { "titlu": "Transparență decizională", "link": "/transparenta-decizionala" },
+        { "titlu": "Rapoarte", "link": "/rapoarte" },
+        { "titlu": "Bugete", "link": "/bugete" },
+        { "titlu": "Regulamente", "link": "/regulamente" },
+        { "titlu": "Personalul instituției", "link": "/personalul-institutie" },
+        { "titlu": "Toate informațiile publice →", "link": "/informatii-publice" }
+      ]
+    },
+    {
+      "titlu": "Reviste și bibliotecă",
+      "linkuri": [
+        { "titlu": "Timpul Alecsandrist", "link": "https://revistatimpul.ro/timpul-alecsandrist" },
+        { "titlu": "Mercuriade", "link": "/revista-mercuriade" },
+        { "titlu": "Mozaic alecsandrist", "link": "/mozaic-alecsandrist" },
+        { "titlu": "Biblioteca colegiului", "link": "/biblioteca-colegiului" }
+      ]
+    },
+    {
+      "titlu": "Parteneri în educație",
+      "linkuri": [
+        { "titlu": "Asociația elevilor – AELVA", "link": "/asociatia-elevilor-din-liceul-teoretic-vasile-alecsandri-iasi-aelva" },
+        { "titlu": "Asociația părinților", "link": "/asociatia-parintilor" },
+        { "titlu": "Consiliul Reprezentativ al Părinților", "link": "/consiliul-reprezentativ-al-parintilor" },
+        { "titlu": "Asociația sportivă FORZA ALECSANDRIȘTII", "link": "/asociatia-sportiva-forza-alecsandristii" }
+      ]
+    }
+  ],
+  "informatiiPublice": {
+    "titlu": "Informații publice",
+    "text": "Documentele și informațiile de interes public ale colegiului, într-un singur loc.",
+    "grupuri": [
+      {
+        "titlu": "Transparență și administrare",
+        "linkuri": [
+          { "titlu": "Transparență decizională", "link": "/transparenta-decizionala" },
+          { "titlu": "Consiliul de administrație", "link": "/consiliul-de-administratie" },
+          { "titlu": "Comisia de evaluare și asigurarea calității (CEAC)", "link": "/ceac" },
+          { "titlu": "Comisia pentru control intern managerial (SCIM)", "link": "/comisia-pentru-control-intern-managerial" },
+          { "titlu": "Personalul instituției", "link": "/personalul-institutie" },
+          { "titlu": "Declarații de avere și declarații de interese", "link": "/declaratii-de-avere-si-declaratii-de-interese" },
+          { "titlu": "Contractul colectiv de muncă la nivel de unitate", "link": "/contractul-colectiv-de-munca-la-nivel-de-unitate" },
+          { "titlu": "Autorizații de funcționare", "link": "/autorizatii-de-functionare" }
+        ]
+      },
+      {
+        "titlu": "Documente",
+        "linkuri": [
+          { "titlu": "Rapoarte", "link": "/rapoarte" },
+          { "titlu": "Bugete", "link": "/bugete" },
+          { "titlu": "Regulamente", "link": "/regulamente" },
+          { "titlu": "Codul de etică", "link": "/codul-de-etica" },
+          { "titlu": "Proiecte de dezvoltare instituțională", "link": "/proiecte-de-dezvoltare-institutionala" },
+          { "titlu": "Raportare suspiciuni situații de agresiune", "link": "/raportare-suspiciuni-situatii-de-agresiune" }
+        ]
+      },
+      {
+        "titlu": "Pentru elevi",
+        "linkuri": [
+          { "titlu": "Orar 2026–2027", "link": "/orar-2026-2027" },
+          { "titlu": "Burse școlare 2026–2027", "link": "/burse-scolare-2026-2027" },
+          { "titlu": "Sprijin educațional pe bază de tichete sociale pe suport electronic", "link": "/sprijin-educational-pe-baza-de-tichete-sociale-pe-suport-electronic-pentru-elevii-dezavantajati" },
+          { "titlu": "Programul „Școala altfel”", "link": "/programul-scoala-altfel" },
+          { "titlu": "Programul „Săptămâna verde”", "link": "/programul-saptamana-verde" }
+        ]
+      },
+      {
+        "titlu": "Proiecte cu finanțare",
+        "linkuri": [
+          { "titlu": "Proiectul PNRR „Școala de bine – promovarea și valorificarea unei culturi a bunăstării psiho-sociale în mediul școlar”", "link": "/proiectul-pnrr-scoala-de-bine-promovarea-si-valorificarea-unei-culturi-bunastarii-psiho-sociale" },
+          { "titlu": "PNRR – Smart LAB", "link": "/smart-lab" },
+          { "titlu": "Instituție beneficiară proiect POIM „Școala mediu sigur și sănătos de învățare” 143400", "link": "/institutie-beneficiara-proiect-poim-scoala-mediu-sigur-si-sanatos-de-invatare-143400" }
+        ]
+      }
+    ]
+  },
+  "parteneri": [
+    { "link": "https://www.auslandsschulwesen.de/Webs/ZfA/DE/Home/home_node.html", "imagine": "/sites/default/files/tema/sigle/zfa.jpg", "alt": "Zentralstelle für das Auslandsschulwesen (ZfA)" },
+    { "link": "https://www.pasch-net.de/de/index.html", "imagine": "/sites/default/files/tema/sigle/pasch-net.jpg", "alt": "PASCH – Schulen: Partner der Zukunft" },
+    { "link": "/deutsches-sprachdiplom-informatii", "imagine": "/sites/default/files/tema/sigle/dsd.jpg", "alt": "Deutsches Sprachdiplom" },
+    { "link": "/programul-scoli-ambasador-ale-parlamentului-european-epas", "imagine": "/sites/default/files/tema/sigle/scoala-ambasador.jpg", "alt": "Școală Ambasador a Parlamentului European" },
+    { "link": "/acreditare-erasmus", "imagine": "/sites/default/files/tema/sigle/acreditare-erasmus.jpg", "alt": "Acreditare Erasmus+" },
+    { "link": "", "imagine": "/sites/default/files/tema/sigle/resb.jpg", "alt": "RESB" },
+    { "link": "", "imagine": "/sites/default/files/tema/sigle/Label franc.jpg", "alt": "LabelFrancÉducation" },
+    { "link": "/colegiul-national-vasile-alecsandri-iasi-detine-titlul-de-cambridge-preparation-centre", "imagine": "/sites/default/files/tema/sigle/Cambridge_2024_1.jpg", "alt": "Cambridge Preparation Centre" },
+    { "link": "", "imagine": "/sites/default/files/tema/sigle/UNESCO2.jpg", "alt": "UNESCO" }
+  ],
+  "social": [
+    { "titlu": "Facebook", "link": "https://www.facebook.com/cnvais.oficial" },
+    { "titlu": "YouTube", "link": "https://www.youtube.com/channel/UC8rXRk_735-bVuSaRhabZdA" }
+  ],
+  "redirectionari": [
+    { "de": "/concursul-judetean", "la": "/concursuri-si-olimpiade" }
+  ]
+}

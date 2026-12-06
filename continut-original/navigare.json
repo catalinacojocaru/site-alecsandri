@@ -1,0 +1,490 @@
+{
+    "meniuPrincipal":  [
+                           {
+                               "titlu":  "Despre noi",
+                               "link":  "/viziunea-si-misiunea-colegiului",
+                               "children":  [
+                                                {
+                                                    "titlu":  "Scurt istoric",
+                                                    "link":  "/istoricul-colegiului-national-vasile-alecsandri-din-iasi",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Viziune și misiune",
+                                                    "link":  "/viziunea-si-misiunea-colegiului",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Oferta educațională",
+                                                    "link":  "/oferta-educationala",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Directorii liceului",
+                                                    "link":  "/directorii-liceului",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Consiliul elevilor",
+                                                    "link":  "/prezentarea-consiliului-elevilor",
+                                                    "children":  [
+                                                                     {
+                                                                         "titlu":  "Prezentare",
+                                                                         "link":  "/prezentarea-consiliului-elevilor",
+                                                                         "children":  [
+
+                                                                                      ]
+                                                                     },
+                                                                     {
+                                                                         "titlu":  "Componenţa",
+                                                                         "link":  "/componenta-consiliului-elevilor",
+                                                                         "children":  [
+
+                                                                                      ]
+                                                                     },
+                                                                     {
+                                                                         "titlu":  "Activități elevi",
+                                                                         "link":  "/activitati-elevi",
+                                                                         "children":  [
+
+                                                                                      ]
+                                                                     },
+                                                                     {
+                                                                         "titlu":  "Documente consiliu",
+                                                                         "link":  "/documente-consiliu",
+                                                                         "children":  [
+
+                                                                                      ]
+                                                                     }
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Analiza activității",
+                                                    "link":  "/analiza-activitatii",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Oameni ai școlii",
+                                                    "link":  "/oameni-ai-scolii",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Șefi de promoție",
+                                                    "link":  "/sefi-de-promotie",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Premii și distincții",
+                                                    "link":  "/premii-si-distinctii",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Liceul nostru în presă",
+                                                    "link":  "/liceul-nostru-presa",
+                                                    "children":  [
+
+                                                                 ]
+                                                }
+                                            ]
+                           },
+                           {
+                               "titlu":  "Catedre",
+                               "link":  "/catedre",
+                               "children":  [
+                                                {
+                                                    "titlu":  "Limba și literatura română",
+                                                    "link":  "/limba-si-literatura-romana",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Limbi moderne",
+                                                    "link":  "/limbi-moderne",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Matematică",
+                                                    "link":  "/matematica",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Fizică",
+                                                    "link":  "/fizica",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Chimie și biologie",
+                                                    "link":  "/chimie-si-biologie",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Istorie și geografie",
+                                                    "link":  "/istorie-si-geografie",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Socio umane",
+                                                    "link":  "/socio-umane",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Religie",
+                                                    "link":  "/religie",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Ed. fizică, ed. muzicală și ed. plastică",
+                                                    "link":  "/ed-fizica-ed-muzicala-si-ed-plastica",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Informatică și ed. tehnologică",
+                                                    "link":  "/informatica-si-ed-tehnologica",
+                                                    "children":  [
+
+                                                                 ]
+                                                }
+                                            ]
+                           },
+                           {
+                               "titlu":  "Concursuri și olimpiade",
+                               "link":  "/concursuri-si-olimpiade",
+                               "children":  [
+                                                {
+                                                    "titlu":  "Concursuri și olimpiade",
+                                                    "link":  "/concursuri-si-olimpiade",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Euclid",
+                                                    "link":  "/euclid",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Micii alecsandrişti",
+                                                    "link":  "/micii-alecsandristi",
+                                                    "children":  [
+
+                                                                 ]
+                                                }
+                                            ]
+                           },
+                           {
+                               "titlu":  "Resurse educaționale",
+                               "link":  "/resurse-educationale",
+                               "children":  [
+
+                                            ]
+                           },
+                           {
+                               "titlu":  "Proiecte",
+                               "link":  "/proiecte",
+                               "children":  [
+                                                {
+                                                    "titlu":  "Proiecte europene",
+                                                    "link":  "/proiecte-europene",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Proiecte educative",
+                                                    "link":  "/proiecte-educative",
+                                                    "children":  [
+
+                                                                 ]
+                                                },
+                                                {
+                                                    "titlu":  "Proiecte educaționale",
+                                                    "link":  "/proiecte-educationale",
+                                                    "children":  [
+
+                                                                 ]
+                                                }
+                                            ]
+                           },
+                           {
+                               "titlu":  "Evenimente",
+                               "link":  "/evenimente",
+                               "children":  [
+
+                                            ]
+                           },
+                           {
+                               "titlu":  "Contact",
+                               "link":  "/contact",
+                               "children":  [
+
+                                            ]
+                           }
+                       ],
+    "subsol":  [
+                   {
+                       "sectiune":  "Transparență",
+                       "linkuri":  [
+                                       {
+                                           "titlu":  "Transparență decizională",
+                                           "link":  "/transparenta-decizionala"
+                                       }
+                                   ],
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "sectiune":  "Utile",
+                       "linkuri":  [
+                                       {
+                                           "titlu":  "Proiectul PNRR „Școala de bine - promovarea și valorificarea unei culturi a bunăstării psiho-sociale în mediul școlar”",
+                                           "link":  "/proiectul-pnrr-scoala-de-bine-promovarea-si-valorificarea-unei-culturi-bunastarii-psiho-sociale"
+                                       },
+                                       {
+                                           "titlu":  "PNRR - Smart LAB",
+                                           "link":  "/smart-lab"
+                                       },
+                                       {
+                                           "titlu":  "Orar 2026-2027",
+                                           "link":  "/orar-2026-2027"
+                                       },
+                                       {
+                                           "titlu":  "Burse şcolare 2026-2027",
+                                           "link":  "/burse-scolare-2026-2027"
+                                       },
+                                       {
+                                           "titlu":  "Sprijin educațional pe bază de tichete sociale pe suport electronic",
+                                           "link":  "/sprijin-educational-pe-baza-de-tichete-sociale-pe-suport-electronic-pentru-elevii-dezavantajati"
+                                       },
+                                       {
+                                           "titlu":  "Programul „Școala altfel”",
+                                           "link":  "/programul-scoala-altfel"
+                                       },
+                                       {
+                                           "titlu":  "Programul „Săptămâna verde”",
+                                           "link":  "/programul-saptamana-verde"
+                                       },
+                                       {
+                                           "titlu":  "Rapoarte",
+                                           "link":  "/rapoarte"
+                                       },
+                                       {
+                                           "titlu":  "Proiecte de dezvoltare instituțională",
+                                           "link":  "/proiecte-de-dezvoltare-institutionala"
+                                       },
+                                       {
+                                           "titlu":  "Consiliul de administrație",
+                                           "link":  "/consiliul-de-administratie"
+                                       },
+                                       {
+                                           "titlu":  "Comisia de evaluare și asigurarea calității (CEAC)",
+                                           "link":  "/ceac"
+                                       },
+                                       {
+                                           "titlu":  "SCIM",
+                                           "link":  "/comisia-pentru-control-intern-managerial"
+                                       },
+                                       {
+                                           "titlu":  "Personalul instituției",
+                                           "link":  "/personalul-institutie"
+                                       },
+                                       {
+                                           "titlu":  "Declarații de avere și declarații de interese",
+                                           "link":  "/declaratii-de-avere-si-declaratii-de-interese"
+                                       },
+                                       {
+                                           "titlu":  "Bugete",
+                                           "link":  "/bugete"
+                                       },
+                                       {
+                                           "titlu":  "Codul de etică",
+                                           "link":  "/codul-de-etica"
+                                       },
+                                       {
+                                           "titlu":  "Regulamente",
+                                           "link":  "/regulamente"
+                                       },
+                                       {
+                                           "titlu":  "Raportare suspiciuni situații de agresiune",
+                                           "link":  "/raportare-suspiciuni-situatii-de-agresiune"
+                                       },
+                                       {
+                                           "titlu":  "Contractul colectiv de muncă la nivel de unitate",
+                                           "link":  "/contractul-colectiv-de-munca-la-nivel-de-unitate"
+                                       },
+                                       {
+                                           "titlu":  "Autorizații de funcționare",
+                                           "link":  "/autorizatii-de-functionare"
+                                       },
+                                       {
+                                           "titlu":  "Instituție beneficiară proiect POIM „Școala mediu sigur și sănătos de învățare” 143400",
+                                           "link":  "/institutie-beneficiara-proiect-poim-scoala-mediu-sigur-si-sanatos-de-invatare-143400"
+                                       }
+                                   ],
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "sectiune":  "Reviste",
+                       "linkuri":  [
+                                       {
+                                           "titlu":  "Timpul Alecsandrist",
+                                           "link":  "https://revistatimpul.ro/timpul-alecsandrist"
+                                       },
+                                       {
+                                           "titlu":  "Mercuriade",
+                                           "link":  "/revista-mercuriade"
+                                       },
+                                       {
+                                           "titlu":  "Mozaic alecsandrist",
+                                           "link":  "/mozaic-alecsandrist"
+                                       }
+                                   ],
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "sectiune":  "Parteneri în educație",
+                       "linkuri":  [
+                                       {
+                                           "titlu":  "Asociaţia elevilor - AELVA",
+                                           "link":  "/asociatia-elevilor-din-liceul-teoretic-vasile-alecsandri-iasi-aelva"
+                                       },
+                                       {
+                                           "titlu":  "Asociaţia părinţilor",
+                                           "link":  "/asociatia-parintilor"
+                                       },
+                                       {
+                                           "titlu":  "Consiliul Reprezentativ al Părinților",
+                                           "link":  "/consiliul-reprezentativ-al-parintilor"
+                                       },
+                                       {
+                                           "titlu":  "Asociația sportivă FORZA ALECSANDRIȘTII",
+                                           "link":  "/asociatia-sportiva-forza-alecsandristii"
+                                       }
+                                   ],
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "sectiune":  "Biblioteca colegiului",
+                       "linkuri":  [
+                                       {
+                                           "titlu":  "Informații",
+                                           "link":  "/biblioteca-colegiului"
+                                       }
+                                   ],
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "sectiune":  "Contact",
+                       "linkuri":  [
+
+                                   ],
+                       "text":  [
+                                    "Colegiul Național „Vasile Alecsandri\" Iași - ROMÂNIA",
+                                    "Str. C. Negri nr. 50, 700071",
+                                    "Tel. 0040332/418760 (secretariat); | Tel. 0040232/218241 (director); | Fax. 0040232/218240;",
+                                    "E-mail: contact@cnvais.ro",
+                                    "Program asigurare activitate cu părinții: | LUNI - JOI: 8,00 - 9,00 | JOI: 16,00 - 18,00"
+                                ]
+                   }
+               ],
+    "sigleParteneri":  [
+                           {
+                               "link":  "https://www.auslandsschulwesen.de/Webs/ZfA/DE/Home/home_node.html",
+                               "imagine":  "/sites/default/files/tema/sigle/zfa.jpg",
+                               "alt":  "https://www.auslandsschulwesen.de/Webs/ZfA/DE/Home/home_node.html"
+                           },
+                           {
+                               "link":  "https://www.pasch-net.de/de/index.html",
+                               "imagine":  "/sites/default/files/tema/sigle/pasch-net.jpg",
+                               "alt":  "https://www.pasch-net.de/de/index.html"
+                           },
+                           {
+                               "link":  "/deutsches-sprachdiplom-informatii",
+                               "imagine":  "/sites/default/files/tema/sigle/dsd.jpg",
+                               "alt":  "deutsches sprachdiplom informatii"
+                           },
+                           {
+                               "link":  "/programul-scoli-ambasador-ale-parlamentului-european-epas",
+                               "imagine":  "/sites/default/files/tema/sigle/scoala-ambasador.jpg",
+                               "alt":  "scoala ambasador"
+                           },
+                           {
+                               "link":  "/acreditare-erasmus",
+                               "imagine":  "/sites/default/files/tema/sigle/acreditare-erasmus.jpg",
+                               "alt":  "acreditare erasmus"
+                           },
+                           {
+                               "link":  "/",
+                               "imagine":  "/sites/default/files/tema/sigle/resb.jpg",
+                               "alt":  "resb"
+                           },
+                           {
+                               "link":  "/",
+                               "imagine":  "/sites/default/files/tema/sigle/Label franc.jpg",
+                               "alt":  "Label"
+                           },
+                           {
+                               "link":  "/colegiul-national-vasile-alecsandri-iasi-detine-titlul-de-cambridge-preparation-centre",
+                               "imagine":  "/sites/default/files/tema/sigle/Cambridge_2024_1.jpg",
+                               "alt":  "certificat cambridge"
+                           },
+                           {
+                               "link":  "/",
+                               "imagine":  "/sites/default/files/tema/sigle/UNESCO2.jpg",
+                               "alt":  "UNESCO2"
+                           }
+                       ],
+    "social":  [
+                   {
+                       "retea":  "Facebook",
+                       "link":  "https://www.facebook.com/cnvais.oficial"
+                   },
+                   {
+                       "retea":  "YouTube",
+                       "link":  "https://www.youtube.com/channel/UC8rXRk_735-bVuSaRhabZdA"
+                   }
+               ]
+}

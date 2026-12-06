@@ -1,0 +1,71 @@
+{
+  "numeSite": "Colegiul Național „Vasile Alecsandri” Iași",
+  "numeAntet": "Colegiul Național<br>„Vasile Alecsandri” Iași",
+  "adresaSite": "https://cnvais.ro",
+  "descriere": "Colegiul Național „Vasile Alecsandri” Iași – Școală Europeană, din 1880. Educație modernă pentru tineri sănătoși, echilibrați, creativi și implicați.",
+  "articolePePagina": 12,
+  "contact": {
+    "adresa": "Str. C. Negri nr. 50, Iași",
+    "adresaCompleta": "Str. Costache Negri nr. 50, 700071, Iași",
+    "secretariat": "0332 418 760",
+    "director": "0232 218 241",
+    "fax": "0232 218 240",
+    "email": "contact@cnvais.ro",
+    "programParinti": ["luni – joi: 8:00 – 9:00", "joi: 16:00 – 18:00"],
+    "harta": "https://www.google.com/maps/search/?api=1&query=Colegiul+Na%C8%9Bional+Vasile+Alecsandri+Ia%C8%99i+Strada+Costache+Negri+50"
+  },
+  "imaginiGenerice": ["colegiul_vasile_alecsandru", "colegiul_vasile_alecsandri", "fata1_r", "poza-sorin-fata_site", "poza-totem-cnvais", "z62_3386-3"],
+  "acasa": {
+    "eticheta": "Școală Europeană · din 1880",
+    "titlu": "Fiecare alecsandrist de azi – o resursă pentru mâine",
+    "text": "Educație modernă, adaptată nevoilor societății, pentru tineri sănătoși, echilibrați, creativi și implicați.",
+    "imagine": "/sites/default/files/articol/2026/12/poza-sorin-fata_site.jpg",
+    "imagineDescriere": "Fațada Colegiului Național „Vasile Alecsandri” din Iași",
+    "butoane": [
+      { "titlu": "Oferta educațională", "link": "/oferta-educationala" },
+      { "titlu": "Despre colegiu", "link": "/despre-noi" }
+    ],
+    "anunt": "",
+    "scurtaturi": [
+      { "titlu": "Orar 2026–2027", "link": "/orar-2026-2027", "icon": "calendar" },
+      { "titlu": "Burse școlare", "link": "/burse-scolare-2026-2027", "icon": "medalie" },
+      { "titlu": "Evaluarea Națională a II-a, a IV-a, a VI-a", "link": "/evaluarea-nationala-ii-iv-vi", "icon": "creion" },
+      { "titlu": "Evaluare națională clasa a VIII-a", "link": "/evaluare-nationala", "icon": "lista" },
+      { "titlu": "Admitere clasa a IX-a", "link": "/admitere-clasa-ix", "icon": "scoala" },
+      { "titlu": "Bacalaureat", "link": "/bacalaureat", "icon": "absolvire" },
+      { "titlu": "Resurse educaționale", "link": "/resurse-educationale", "icon": "carte" },
+      { "titlu": "Transparență decizională", "link": "/transparenta-decizionala", "icon": "document" }
+    ],
+    "categoriiNoutati": ["Evenimente", "Concursuri și olimpiade", "Proiecte", "Premii și distincții"],
+    "valori": {
+      "titlu": "În școala noastră, fiecare elev este important",
+      "buton": { "titlu": "Viziune și misiune", "link": "/viziunea-si-misiunea-colegiului" },
+      "coloane": [
+        { "titlu": "Misiunea", "text": "Să inspirăm și să susținem elevii să devină cetățeni activi și responsabili, printr-o educație de calitate, adaptată cerințelor actuale ale societății." },
+        { "titlu": "Viziunea", "text": "Un pilon al învățământului ieșean, oferind o educație modernă, adaptată nevoilor societății." },
+        { "titlu": "Valori", "text": "Educație de calitate, profesionalism, integritate, cooperare, respect, responsabilitate, gândire critică, empatie." }
+      ]
+    },
+    "catedre": {
+      "eticheta": "Profesorii noștri",
+      "titlu": "Catedre",
+      "text": "Fiecare catedră are pagina ei, cu profesori, activități și rezultate."
+    },
+    "europa": {
+      "eticheta": "Școală Europeană",
+      "titlu": "Proiecte europene și parteneriate internaționale",
+      "text": "Acreditare Erasmus+, Deutsches Sprachdiplom, PASCH, Cambridge Preparation Centre, LabelFrancÉducation, Școală Ambasador a Parlamentului European, UNESCO.",
+      "imagine": "/sites/default/files/articol/2026/08/z62_3386-3.jpg",
+      "buton": { "titlu": "Vezi proiectele", "link": "/proiecte-europene" }
+    }
+  },
+  "linkuriArticol": {
+    "titlu": "Examene naționale",
+    "linkuri": [
+      { "titlu": "Evaluarea Națională a II-a, a IV-a, a VI-a", "link": "/evaluarea-nationala-ii-iv-vi" },
+      { "titlu": "Evaluare națională clasa a VIII-a", "link": "/evaluare-nationala" },
+      { "titlu": "Admitere clasa a IX-a", "link": "/admitere-clasa-ix" },
+      { "titlu": "Bacalaureat", "link": "/bacalaureat" }
+    ]
+  }
+}
