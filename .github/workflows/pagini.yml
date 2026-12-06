@@ -1,7 +1,10 @@
 # Construiește site-ul și îl publică pe GitHub Pages la fiecare push în ramura main.
 # Adresa: https://<utilizator>.github.io/<depozit>/
-# Este o previzualizare: documentele și pozele vechi se deschid de pe cnvais.ro,
-# iar paginile au „noindex”, ca să nu apară în Google în locul site-ului oficial.
+#
+# GitHub Pages acceptă cel mult 1 GB, iar site-ul complet are în jur de 4 GB. De aceea, previzualizarea
+# conține paginile și pozele micșorate, iar documentele (PDF-uri, video) se deschid direct din
+# depozit (Git LFS). Nimic nu depinde de site-ul vechi.
+# Paginile au „noindex”, ca previzualizarea să nu apară în Google în locul site-ului oficial.
 
 name: Publică site-ul pe GitHub Pages
 
@@ -23,12 +26,41 @@ jobs:
   construieste:
     runs-on: windows-latest
     steps:
-      - name: Descarcă fișierele din depozit
+      - name: Descarcă fișierele din depozit (fără documentele mari)
         uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      # Doar pozele (pentru variantele micșorate) și fișierele noi se descarcă din Git LFS.
+      # Le păstrăm între rulări, ca să nu consumăm de fiecare dată din cota lunară de descărcări.
+      - name: Lista pozelor din Git LFS
+        shell: bash
+        run: |
+          git lfs install --local
+          git lfs ls-files --long --include="fisiere-vechi/**/*.jpg,fisiere-vechi/**/*.JPG,fisiere-vechi/**/*.jpeg,fisiere-vechi/**/*.JPEG,fisiere-vechi/**/*.png,fisiere-vechi/**/*.PNG,fisiere/**" > .lfs-poze.txt
+          wc -l .lfs-poze.txt
+
+      - name: Pozele păstrate de la rularea anterioară
+        uses: actions/cache@v4
+        with:
+          path: .git/lfs
+          key: lfs-poze-${{ hashFiles('.lfs-poze.txt') }}
+          restore-keys: lfs-poze-
+
+      - name: Pozele micșorate păstrate de la rularea anterioară
+        uses: actions/cache@v4
+        with:
+          path: site/img
+          key: poze-mici-${{ hashFiles('.lfs-poze.txt') }}
+          restore-keys: poze-mici-
+
+      - name: Descarcă pozele din Git LFS
+        shell: bash
+        run: git lfs pull --include="fisiere-vechi/**/*.jpg,fisiere-vechi/**/*.JPG,fisiere-vechi/**/*.jpeg,fisiere-vechi/**/*.JPEG,fisiere-vechi/**/*.png,fisiere-vechi/**/*.PNG,fisiere/**"
 
       - name: Construiește site-ul
         shell: cmd
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripturi\construieste-site.ps1 -GitHub -Baza "/${{ github.event.repository.name }}"
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripturi\construieste-site.ps1 -GitHub -Baza "/${{ github.event.repository.name }}" -FisiereDe "https://media.githubusercontent.com/media/${{ github.repository }}/${{ github.ref_name }}/fisiere-vechi"
 
       - name: Pregătește GitHub Pages
         uses: actions/configure-pages@v5

@@ -4,11 +4,14 @@
 #   -FaraImagini   nu mai generează imaginile micșorate (mai rapid, dacă n-ai adăugat poze noi)
 #   -FaraFisiere   nu mai leagă fișierele (PDF-uri, poze originale) în folderul site
 #   -GitHub        varianta de previzualizare pentru GitHub Pages (o folosește .github\workflows\pagini.yml):
-#                  documentele și pozele vechi se deschid de pe cnvais.ro, iar Google nu indexează copia
+#                  GitHub Pages primește doar paginile și pozele micșorate (limita lor e 1 GB),
+#                  documentele din fisiere-vechi se deschid de la adresa dată cu -FisiereDe,
+#                  iar Google nu indexează copia
 #   -Baza /nume    adresele încep cu /nume (pentru GitHub Pages: /site-alecsandri)
+#   -FisiereDe url de unde se deschid documentele din fisiere-vechi în varianta -GitHub
 #   -Iesire folder alt folder decât „site” pentru rezultat
 
-param([switch]$FaraImagini, [switch]$FaraFisiere, [switch]$GitHub, [string]$Baza = '', [string]$Iesire = '')
+param([switch]$FaraImagini, [switch]$FaraFisiere, [switch]$GitHub, [string]$Baza = '', [string]$FisiereDe = '', [string]$Iesire = '')
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -100,8 +103,10 @@ $ICON = @{
 function Icon([string]$name, [int]$size = 24) { return '<svg width="' + $size + '" height="' + $size + '" viewBox="0 0 24 24" aria-hidden="true">' + $ICON[$name] + '</svg>' }
 
 # ---------------------------------------------------------------- fișiere încărcate (PDF-uri, poze)
+# fisiere-vechi = documentele și pozele de pe site-ul vechi pe care le folosește site-ul nou
+# (păstrează adresele vechi /sites/default/files/..., ca legăturile spre ele să meargă în continuare)
 $FILE_ROOTS = @(
-  @{ url = '/sites/default/files/'; dir = (Join-Path $root 'continut-original\fisiere'); out = 'sites\default\files' },
+  @{ url = '/sites/default/files/'; dir = (Join-Path $root 'fisiere-vechi'); out = 'sites\default\files' },
   @{ url = '/fisiere/'; dir = (Join-Path $root 'fisiere'); out = 'fisiere' }
 )
 $FILES = @{}
@@ -117,14 +122,28 @@ Say ("Fișiere încărcate găsite: {0}" -f $FILES.Count)
 function UrlPath([string]$url) { return [uri]::UnescapeDataString((($url -split '[?#]')[0])) }
 function LocalFile([string]$url) { if (-not $url) { return $null }; $u = UrlPath $url; if ($FILES.ContainsKey($u)) { return $FILES[$u] }; return $null }
 function EncodePath([string]$rel) { return (($rel -split '/') | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/' }
+# Git LFS: dacă fișierul n-a fost descărcat, pe disc e doar un „indicator” de câțiva octeți cu mărimea reală
+$LFSINFO = @{}
+function LfsSize([string]$local) {
+  if ($LFSINFO.ContainsKey($local)) { return $LFSINFO[$local] }
+  $r = -1
+  $fi = New-Object IO.FileInfo $local
+  if ($fi.Length -lt 300) {
+    $t = [IO.File]::ReadAllText($local)
+    $m = [regex]::Match($t, '^version https://git-lfs\.github\.com/spec/v1\s.*?\bsize (\d+)', 'Singleline')
+    if ($m.Success) { $r = [long]$m.Groups[1].Value }
+  }
+  $LFSINFO[$local] = $r
+  return $r
+}
 
 $SIZES = @{ card = 800; mare = 1600 }
 $IMGJOBS = @{}
 function Img([string]$url, [string]$size) {
   if (-not $url) { return '' }
-  if ($GitHub -and (UrlPath $url).StartsWith('/sites/default/files/')) { return $url }   # pe GitHub: originalul de pe cnvais.ro
   $local = LocalFile $url
   if (-not $local) { return $url }
+  if ((LfsSize $local) -ge 0) { return $url }   # poza nu e descărcată: rămâne legătura spre original
   $ext = [IO.Path]::GetExtension($local).ToLowerInvariant()
   if ($ext -ne '.jpg' -and $ext -ne '.jpeg' -and $ext -ne '.png') { return $url }
   $u = UrlPath $url
@@ -145,7 +164,8 @@ function FileMeta([string]$href) {
   $parts = @()
   if ($ext) { $parts += $ext }
   if ($local) {
-    $len = (New-Object IO.FileInfo $local).Length
+    $len = LfsSize $local
+    if ($len -lt 0) { $len = (New-Object IO.FileInfo $local).Length }
     if ($len -ge 1MB) { $parts += ('{0:N1} MB' -f ($len / 1MB)).Replace('.', ',') } else { $parts += ('{0:N0} KB' -f [Math]::Max(1, [Math]::Round($len / 1KB))) }
   }
   return ($parts -join ' · ')
@@ -357,11 +377,20 @@ function Page-Html([string]$title, [string]$desc, [string]$path, [string]$main, 
   return $b.ToString()
 }
 
-# adresele pentru GitHub Pages: fișierele vechi de pe cnvais.ro, restul cu prefixul $BAZA
+# adresele pentru GitHub Pages: documentele vechi de la $FISDE, restul cu prefixul $BAZA
+$FISDE = $(if ($FisiereDe) { $FisiereDe.TrimEnd('/') } else { $SITEURL + '/sites/default/files' })
 $RX_ROOTURL = New-Object regex '(\s(?:href|src|value|action|data-list-base|data-index)=")/(?!/)'
-$RX_OLDFILE = New-Object regex '(\s(?:href|src)=")/sites/default/files/'
+$RX_OLDFILE = New-Object regex '(\s(?:href|src)=")/sites/default/files/([^"]*)'
+# pe GitHub, fișierele vechi descărcate deja (pozele) se pun direct în site; restul se deschid din depozit
+$GHLOCAL = @{}
+$OLDFILE_EVAL = [Text.RegularExpressions.MatchEvaluator] {
+  param($m)
+  $local = LocalFile ('/sites/default/files/' + [Net.WebUtility]::HtmlDecode($m.Groups[2].Value))
+  if ($local -and (LfsSize $local) -lt 0) { $GHLOCAL[$local] = $true; return $m.Value }
+  return $m.Groups[1].Value + $FISDE + '/' + $m.Groups[2].Value
+}
 function Fix-Urls([string]$html) {
-  if ($GitHub) { $html = $RX_OLDFILE.Replace($html, '${1}' + $SITEURL + '/sites/default/files/') }
+  if ($GitHub) { $html = $RX_OLDFILE.Replace($html, $OLDFILE_EVAL) }
   if ($BAZA) {
     $html = $RX_ROOTURL.Replace($html, '${1}' + $BAZA + '/')
     $html = $html.Replace('url=/', 'url=' + $BAZA + '/').Replace('location.replace("/', 'location.replace("' + $BAZA + '/')
@@ -972,13 +1001,17 @@ if (-not $FaraFisiere) {
   if (-not ('Cnva.NativeLink' -as [type])) {
     Add-Type -Namespace 'Cnva' -Name 'NativeLink' -MemberDefinition '[DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] public static extern bool CreateHardLink(string lpFileName, string lpExistingFileName, IntPtr lpSecurityAttributes);'
   }
-  $linked = 0; $copied = 0
+  $linked = 0; $copied = 0; $removed = 0
   foreach ($fr in $FILE_ROOTS) {
     if (-not (Test-Path $fr.dir)) { continue }
-    if ($GitHub -and $fr.url -eq '/sites/default/files/') { continue }   # pe GitHub, fișierele vechi rămân pe cnvais.ro
+    # GitHub Pages are limită de 1 GB: din fișierele vechi intră doar pozele legate direct (ex. siglele partenerilor)
+    $doar = $GitHub -and $fr.url -eq '/sites/default/files/'
     $dstRoot = Join-Path $OUT $fr.out
+    $keep = @{}
     foreach ($f in [IO.Directory]::EnumerateFiles($fr.dir, '*', [IO.SearchOption]::AllDirectories)) {
       if ([IO.Path]::GetFileName($f).StartsWith('.')) { continue }
+      if ($doar -and -not $GHLOCAL.ContainsKey($f)) { continue }
+      $keep[$f.Substring($fr.dir.Length).TrimStart('\').ToLowerInvariant()] = $true
       $dst = Join-Path $dstRoot $f.Substring($fr.dir.Length).TrimStart('\')
       if ([IO.File]::Exists($dst)) {
         if ((New-Object IO.FileInfo $dst).Length -eq (New-Object IO.FileInfo $f).Length) { continue }
@@ -987,8 +1020,14 @@ if (-not $FaraFisiere) {
       [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dst))
       if ([Cnva.NativeLink]::CreateHardLink($dst, $f, [IntPtr]::Zero)) { $linked++ } else { [IO.File]::Copy($f, $dst, $true); $copied++ }
     }
+    # fișierele scoase din sursă dispar și din site
+    if (Test-Path $dstRoot) {
+      foreach ($d in [IO.Directory]::GetFiles($dstRoot, '*', [IO.SearchOption]::AllDirectories)) {
+        if (-not $keep.ContainsKey($d.Substring($dstRoot.Length).TrimStart('\').ToLowerInvariant())) { [IO.File]::Delete($d); $removed++ }
+      }
+    }
   }
-  Say ("Fișiere legate în site: {0} noi (copiate: {1})" -f $linked, $copied)
+  Say ("Fișiere legate în site: {0} noi (copiate: {1}, scoase: {2})" -f $linked, $copied, $removed)
 }
 
 # ---------------------------------------------------------------- imagini micșorate
@@ -997,10 +1036,12 @@ if (-not $FaraImagini) {
   foreach ($kv in $IMGJOBS.GetEnumerator()) {
     $src = $kv.Key
     $srcTime = [IO.File]::GetLastWriteTimeUtc($src)
+    # pe GitHub, fișierele descărcate au mereu data de azi; pozele vechi nu se schimbă, deci păstrăm ce e deja micșorat
+    $frozen = $GitHub -and -not $kv.Value.rel.StartsWith('noi/')
     $targets = @()
     foreach ($size in $kv.Value.sizes.Keys) {
       $dst = Join-Path $OUT ('img\' + $size + '\' + $kv.Value.rel.Replace('/', '\'))
-      if ([IO.File]::Exists($dst) -and [IO.File]::GetLastWriteTimeUtc($dst) -ge $srcTime) { continue }
+      if ([IO.File]::Exists($dst) -and ($frozen -or [IO.File]::GetLastWriteTimeUtc($dst) -ge $srcTime)) { continue }
       $targets += , @($dst, $SIZES[$size])
     }
     if ($targets.Count) { $todo.Add(@{ src = $src; targets = $targets }) }
@@ -1056,6 +1097,7 @@ if (-not $FaraImagini) {
       return $null
     }
     $threads = [Math]::Max(2, [Math]::Min(12, [Environment]::ProcessorCount - 2))
+    if ($GitHub) { $threads = [Math]::Max(2, [Environment]::ProcessorCount) }   # pe serverele GitHub nu lucrează nimeni altcineva
     $pool = [runspacefactory]::CreateRunspacePool(1, $threads)
     $pool.Open()
     $running = New-Object System.Collections.Generic.List[object]

@@ -1,3 +1,9 @@
 # Git potrivește singur sfârșiturile de rând; scripturile PowerShell rămân în format Windows
 * text=auto
 *.ps1 text eol=crlf
+
+# Documentele și pozele (PDF-uri, poze, video) stau în Git LFS, depozitul pentru fișiere mari al GitHub.
+# În git rămâne doar un „indicator” mic pentru fiecare; fișierul propriu-zis se descarcă la nevoie.
+fisiere-vechi/** filter=lfs diff=lfs merge=lfs -text
+fisiere/** filter=lfs diff=lfs merge=lfs -text
+fisiere/.gitkeep -filter -diff -merge text

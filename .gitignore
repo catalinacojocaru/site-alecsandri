@@ -1,10 +1,10 @@
 # Site-ul generat: se reface oricând cu scripturi\construieste-site.ps1
 /site/
 
-# Fișierele site-ului vechi (PDF-uri, poze, video): 3,8 GB, prea mari pentru GitHub
-# (GitHub refuză fișierele de peste 100 MB, iar aici sunt trei). Rămân pe calculator
-# și pe serverul școlii; fă-le o copie de siguranță separată (disc extern, cloud).
-/continut-original/fisiere/
+# Arhiva site-ului vechi (paginile și toate fișierele descărcate de pe cnvais.ro): rămâne doar pe
+# calculator, ca sursă de rezervă. Fă-i o copie de siguranță separată (disc extern, cloud).
+# Fișierele de care are nevoie site-ul nou sunt în fisiere-vechi\ și intră în depozit prin Git LFS.
+/continut-original/
 
 # Setări locale și fișiere temporare
 /.claude/settings.local.json

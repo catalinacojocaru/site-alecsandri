@@ -233,8 +233,12 @@
           <p>Site-ul gata de urcat pe server. Se regenerează de fiecare dată, deci nu modifica nimic direct aici.</p>
         </div>
         <div class="folder">
-          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>continut-original\<span class="tag tag--dark">Nu șterge</span></div>
-          <p>Copia neatinsă a site-ului vechi: textele (<code>continut.json</code>) și toate fișierele încărcate. Documentele vechi de pe site sunt luate de aici.</p>
+          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>fisiere-vechi\</div>
+          <p>Documentele și pozele de pe site-ul vechi pe care le folosește site-ul nou (4.232 de fișiere, 3,7 GB). Pe site apar la adresele vechi, <code>/sites/default/files/...</code></p>
+        </div>
+        <div class="folder">
+          <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>continut-original\<span class="tag tag--dark">Doar pe calculator</span></div>
+          <p>Arhiva neatinsă a site-ului vechi: textele (<code>continut.json</code>) și toate fișierele descărcate. Site-ul nou nu mai are nevoie de ea; păstreaz-o ca rezervă. Nu se urcă pe GitHub.</p>
         </div>
         <div class="folder">
           <div class="folder__name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>tema\</div>
@@ -394,7 +398,8 @@ Aici scrii textul anunțului...</pre>
 
     <section id="github">
       <div class="sec-head"><span class="sec-head__n">09</span><h2>Copia de pe GitHub</h2></div>
-      <p>Textele, scripturile și tema sunt păstrate și în depozitul <a href="https://github.com/catalinacojocaru/site-alecsandri">catalinacojocaru/site-alecsandri</a>. La fiecare urcare, GitHub construiește singur site-ul și îl afișează ca previzualizare la adresa <a href="https://catalinacojocaru.github.io/site-alecsandri/">catalinacojocaru.github.io/site-alecsandri</a>.</p>
+      <p>Depozitul <a href="https://github.com/catalinacojocaru/site-alecsandri">catalinacojocaru/site-alecsandri</a> conține tot ce trebuie pentru site-ul complet: textele, tema, scripturile, documentele noi din <code>fisiere\</code> și documentele vechi din <code>fisiere-vechi\</code>. Documentele și pozele sunt păstrate prin <strong>Git LFS</strong>, spațiul GitHub pentru fișiere mari. Așa intră și cele de peste 100 MB.</p>
+      <p>La fiecare urcare, GitHub construiește singur site-ul și îl afișează ca previzualizare la adresa <a href="https://catalinacojocaru.github.io/site-alecsandri/">catalinacojocaru.github.io/site-alecsandri</a>. Previzualizarea nu depinde de cnvais.ro: paginile și pozele micșorate sunt pe GitHub Pages, iar documentele (PDF-uri, video) se deschid direct din depozit.</p>
       <h3>Cum urci modificările</h3>
       <div class="code">
         <div class="code__label">PowerShell, în folderul Site scoala</div>
@@ -404,11 +409,28 @@ git commit -m "Ce ai schimbat, pe scurt"
 git push</pre>
       </div>
       <p>După 2–3 minute, previzualizarea de pe GitHub arată modificările. Progresul se vede în fila <strong>Actions</strong> a depozitului: un cerc galben înseamnă că se construiește, o bifă verde că e gata, iar un X roșu că a apărut o eroare. Dacă ai modificat ceva direct pe GitHub sau de pe alt calculator, rulează întâi <code>git pull</code>.</p>
+      <h3>Cum iei site-ul complet pe alt calculator (sau pe server)</h3>
+      <p>Pe calculatorul nou trebuie instalat <a href="https://git-scm.com/download/win">Git pentru Windows</a>, care include și Git LFS. Apoi:</p>
+      <div class="code">
+        <div class="code__label">PowerShell</div>
+        <button class="copy" type="button">Copiază</button>
+<pre>git lfs install
+git clone https://github.com/catalinacojocaru/site-alecsandri.git
+cd site-alecsandri
+powershell -ExecutionPolicy Bypass -File scripturi\construieste-site.ps1</pre>
+      </div>
+      <p>Descărcarea are în jur de 3,7 GB. La final, folderul <code>site\</code> conține site-ul complet, gata de urcat prin FTP (vezi <a href="#publicare">Cum publici site-ul</a>).</p>
       <h3>Ce nu se urcă pe GitHub</h3>
       <ul class="facts">
-        <li><strong>Folderul <code>site\</code></strong>E rezultatul generat. GitHub îl construiește singur, cu scriptul din <code>.github\workflows\pagini.yml</code>.</li>
-        <li><strong>Documentele și pozele site-ului vechi</strong><code>continut-original\fisiere\</code> are 3,8 GB, iar câteva fișiere depășesc limita GitHub de 100 MB. Rămân pe calculator și pe serverul școlii; păstrează și o copie de siguranță separată. În previzualizarea de pe GitHub, aceste documente și poze se deschid direct de pe cnvais.ro.</li>
-        <li><strong>Documentele noi din <code>fisiere\</code></strong>Se urcă pe GitHub, dar fiecare trebuie să aibă sub 100 MB. Video-urile mari pune-le pe YouTube și adaugă doar linkul.</li>
+        <li><strong>Folderul <code>site\</code></strong>E rezultatul generat. Se reface oricând cu scriptul de construire; pe GitHub, previzualizarea o construiește <code>.github\workflows\pagini.yml</code>.</li>
+        <li><strong>Arhiva site-ului vechi</strong><code>continut-original\</code> rămâne doar pe calculator. Site-ul nou ia tot ce îi trebuie din <code>fisiere-vechi\</code>. Păstrează totuși o copie de siguranță a arhivei (disc extern, cloud).</li>
+      </ul>
+      <h3>Limitele GitHub (cont gratuit)</h3>
+      <ul class="facts">
+        <li><strong>Git LFS: 10 GB spațiu și 10 GB descărcări pe lună</strong>Depozitul folosește acum în jur de 3,7 GB. Descărcările includ fiecare clonare completă (~3,7 GB) și documentele deschise din previzualizare. Dacă limita e depășită, GitHub oprește descărcările până luna următoare; nu cere bani.</li>
+        <li><strong>Previzualizarea: cel mult 1 GB</strong>Acum are în jur de 620 MB (pagini, poze micșorate și fișierele noi din <code>fisiere\</code>).</li>
+        <li><strong>Fișierele noi</strong>Pune-le în <code>fisiere\</code>, ca până acum; intră singure în Git LFS. Video-urile mari e mai bine să le pui pe YouTube și să adaugi doar linkul.</li>
+        <li><strong>Spațiu pe disc</strong>Git păstrează în folderul ascuns <code>.git</code> o copie a documentelor (încă 3,7 GB). Fișierele din <code>fisiere-vechi\</code> nu ocupă spațiu în plus: sunt aceleași cu cele din arhivă.</li>
       </ul>
       <div class="note note--tip">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2zm-3 18h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
@@ -426,7 +448,7 @@ git push</pre>
         <li><strong>Căutarea</strong>Funcționează fără server special: lista cu toate paginile (<code>/cautare/index.json</code>) se generează la fiecare construire.</li>
         <li><strong>Fonturi și video</strong>Fonturile (Barlow) se încarcă de la Google Fonts. Video-urile YouTube folosesc varianta fără cookie-uri (youtube-nocookie.com).</li>
         <li><strong>Pozele generice</strong>Fațada școlii și totemul, folosite la foarte multe articole, sunt listate în <code>setari.json</code> la <code>imaginiGenerice</code>. La articolele care le folosesc, site-ul afișează data în loc să repete aceeași poză.</li>
-        <li><strong>Documente lipsă de pe site-ul vechi</strong>17 documente erau deja stricate pe cnvais.ro (eroare 404). Linkurile lor au rămas în text, iar scriptul le numără într-o singură atenționare („29 legături spre fișiere vechi care lipsesc”). Dacă găsești documentele, pune-le în <code>continut-original\fisiere\</code> cu același nume și aceeași cale, iar atenționarea dispare.</li>
+        <li><strong>Documente lipsă de pe site-ul vechi</strong>17 documente erau deja stricate pe cnvais.ro (eroare 404). Linkurile lor au rămas în text, iar scriptul le numără într-o singură atenționare („29 legături spre fișiere vechi care lipsesc”). Dacă găsești documentele, pune-le în <code>fisiere-vechi\</code> cu același nume și aceeași cale, iar atenționarea dispare.</li>
       </ul>
     </section>
 
