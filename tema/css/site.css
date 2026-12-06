@@ -443,6 +443,7 @@ mark { background: #F7E3BF; color: inherit; border-radius: 3px; padding: 0 2px; 
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .topbar__addr { display: none; }
+  .topbar__links { gap: 4px 14px; font-size: 13px; }
   .brand img { width: 46px; height: 46px; }
   .brand span { font-size: 17px; }
   .menu-btn span { display: none; }
@@ -469,6 +470,26 @@ mark { background: #F7E3BF; color: inherit; border-radius: 3px; padding: 0 2px; 
   .row-card__title { font-size: 19px; }
   .lightbox { padding: 56px 8px; }
   .pager a, .pager span.pager__num { width: 40px; height: 40px; }
+}
+/* telefoanele înguste (360–420 px): sigla, numele și butoanele rămân pe un singur rând */
+@media (max-width: 420px) {
+  .header__in { column-gap: 12px; }
+  .brand { gap: 10px; }
+  .brand img { width: 42px; height: 42px; }
+  .brand span { font-size: 15px; }
+  .header__tools { gap: 6px; }
+  .search-btn { width: 40px; height: 40px; }
+  .menu-btn { padding: 8px 10px; }
+}
+/* telefoanele foarte înguste (320 px) */
+@media (max-width: 359px) {
+  .topbar__links { gap: 4px 10px; font-size: 12px; }
+  .header__in { column-gap: 10px; }
+  .brand { gap: 8px; }
+  .brand img { width: 36px; height: 36px; }
+  .brand span { font-size: 13px; }
+  .search-btn { width: 36px; height: 36px; }
+  .menu-btn { padding: 7px 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
